@@ -10,6 +10,10 @@ import type { Metadata } from 'next';
 
 export const revalidate = 3600;
 
+// Blog posts are syndicated from Markimist; the original lives there, so
+// point search engines to it to avoid duplicate-content issues.
+const CANONICAL_BLOG_BASE = 'https://markimist.com/blog';
+
 interface Props { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
@@ -24,11 +28,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description = stripHtml(post.excerpt).slice(0, 160);
   const ogImage = post.featuredImageUrl || siteSeo?.ogImage || '/al-adil-ashrafi-saikat.png';
+  const canonicalUrl = `${CANONICAL_BLOG_BASE}/${post.slug}`;
 
   return {
     title: `${post.title} | Al Adil Ashrafi`,
     description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
+      url: canonicalUrl,
       title: post.title,
       description,
       type: 'article',
