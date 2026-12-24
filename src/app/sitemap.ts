@@ -1,11 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { getProjects } from '@/lib/api';
-import { getPosts } from '@/lib/wp-posts';
 
 const SITE_URL = 'https://adilashrafi.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
+  const projects = await getProjects();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
@@ -21,12 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: post.modified ? new Date(post.modified) : new Date(),
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
+  // Individual blog posts are canonicalized to markimist.com, so they are
+  // intentionally left out of this sitemap (sitemaps should list canonical URLs only).
+  return [...staticRoutes, ...projectRoutes];
 }
