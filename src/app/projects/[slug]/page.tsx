@@ -74,7 +74,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="max-w-[1000px] mx-auto relative z-10">
           {project.badge && (
             <RevealWrapper>
-              <span className="font-mono text-[0.62rem] tracking-[0.16em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8" style={{ borderRadius: '2px' }}>
+              <span className="font-mono text-[0.7rem] tracking-[0.12em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8">
                 {project.badge}
               </span>
             </RevealWrapper>
@@ -93,7 +93,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <div className="flex flex-wrap gap-12 pt-10 border-t border-[rgba(1,156,255,0.1)]">
                 {facts.map((fact) => (
                   <div key={fact.label}>
-                    <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-muted mb-2">{fact.label}</p>
+                    <p className="font-mono text-[0.69rem] tracking-[0.12em] uppercase text-muted mb-2">{fact.label}</p>
                     <p className="font-display font-bold text-text text-[0.95rem]">{fact.value}</p>
                   </div>
                 ))}
@@ -107,7 +107,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="px-6 lg:px-16 pt-16 bg-dark">
         <div className="max-w-[1200px] mx-auto">
           <RevealWrapper>
-            <div className="relative w-full aspect-video overflow-hidden" style={{ borderRadius: '3px' }}>
+            <div className="relative w-full aspect-video overflow-hidden">
               {project.image_url ? (
                 <Image
                   src={project.image_url}
@@ -164,20 +164,20 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="order-1 lg:order-2">
             <RevealWrapper delay={100}>
               <div className="bg-dark-2 border border-[rgba(1,156,255,0.08)] p-8 mb-8">
-                <h3 className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-orange mb-6 flex items-center gap-3">
+                <h3 className="font-mono text-[0.7rem] tracking-[0.14em] uppercase text-orange mb-6 flex items-center gap-3">
                   <span className="w-4 h-px bg-orange" />
                   Project Info
                 </h3>
                 <div className="space-y-4">
                   {project.industries && project.industries.length > 0 && (
                     <div>
-                      <p className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Industry</p>
+                      <p className="font-mono text-[0.69rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Industry</p>
                       <p className="text-[0.9rem] text-text">{project.industries.map((i) => i.name).join(', ')}</p>
                     </div>
                   )}
                   {project.badge && (
                     <div>
-                      <p className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Category</p>
+                      <p className="font-mono text-[0.69rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Category</p>
                       <p className="text-[0.9rem] text-text">{project.badge}</p>
                     </div>
                   )}
@@ -188,13 +188,13 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.tech_tags && project.tech_tags.length > 0 && (
               <RevealWrapper delay={150}>
                 <div className="bg-dark-2 border border-[rgba(1,156,255,0.08)] p-8 mb-8">
-                  <h3 className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-orange mb-6 flex items-center gap-3">
+                  <h3 className="font-mono text-[0.7rem] tracking-[0.14em] uppercase text-orange mb-6 flex items-center gap-3">
                     <span className="w-4 h-px bg-orange" />
                     Stack & Tools
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {project.tech_tags.map(tag => (
-                      <span key={tag} className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-text bg-[rgba(255,255,255,0.03)] border border-[rgba(1,156,255,0.1)] px-3 py-1.5">
+                      <span key={tag} className="font-mono text-[0.7rem] tracking-[0.1em] uppercase text-text bg-[rgba(255,255,255,0.03)] border border-[rgba(1,156,255,0.1)] px-3 py-1.5">
                         {tag}
                       </span>
                     ))}
@@ -206,7 +206,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.key_results && project.key_results.length > 0 && (
               <RevealWrapper delay={200}>
                 <div className="bg-dark-2 border border-[rgba(1,156,255,0.08)] p-8">
-                  <h3 className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-orange mb-6 flex items-center gap-3">
+                  <h3 className="font-mono text-[0.7rem] tracking-[0.14em] uppercase text-orange mb-6 flex items-center gap-3">
                     <span className="w-4 h-px bg-orange" />
                     Key Results
                   </h3>

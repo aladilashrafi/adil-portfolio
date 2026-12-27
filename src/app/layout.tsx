@@ -88,8 +88,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="font-body" suppressHydrationWarning>
         <JsonLd profile={profile} testimonials={testimonials} siteUrl={SITE_URL} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <a href="#main" className="skip-link">Skip to content</a>
           <ScrollProgress />
-          {children}
+          <div id="main" tabIndex={-1}>
+            {children}
+          </div>
         </ThemeProvider>
       </body>
     </html>

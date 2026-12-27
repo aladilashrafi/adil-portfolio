@@ -17,7 +17,6 @@ function TestimonialCard({ t }: { t: Testimonial }) {
   return (
     <div
       className="bg-dark border border-[rgba(1,156,255,0.08)] p-8 relative flex-shrink-0 w-[85vw] sm:w-[380px] snap-start"
-      style={{ borderRadius: '4px' }}
     >
       <span className="absolute top-6 left-6 text-[3rem] text-[rgba(1,156,255,0.06)] leading-none font-display">"</span>
       <p className="text-[0.92rem] text-muted leading-relaxed relative z-10 mb-8 italic">
@@ -33,7 +32,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
         )}
         <div>
           <h4 className="font-display font-bold text-sm text-text">{t.author}</h4>
-          <p className="font-mono text-[0.58rem] tracking-[0.05em] uppercase text-blue mt-0.5">
+          <p className="font-mono text-[0.69rem] tracking-[0.05em] uppercase text-blue mt-0.5">
             {t.title} · {t.company}
           </p>
         </div>
@@ -62,7 +61,7 @@ export function TestimonialsSection({
   };
 
   return (
-    <section id="testimonials" className="px-6 lg:px-16 py-24 bg-dark-2">
+    <section id="testimonials" className="px-6 lg:px-16 py-16 lg:py-20 bg-dark-2">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-4">
           <SectionHeader
@@ -76,7 +75,6 @@ export function TestimonialsSection({
                 onClick={() => scrollBy(-1)}
                 aria-label="Previous testimonials"
                 className="w-10 h-10 flex items-center justify-center border border-[rgba(1,156,255,0.15)] text-muted hover:border-blue hover:text-blue transition-colors duration-200"
-                style={{ borderRadius: '2px' }}
               >
                 ←
               </button>
@@ -84,7 +82,6 @@ export function TestimonialsSection({
                 onClick={() => scrollBy(1)}
                 aria-label="Next testimonials"
                 className="w-10 h-10 flex items-center justify-center border border-[rgba(1,156,255,0.15)] text-muted hover:border-blue hover:text-blue transition-colors duration-200"
-                style={{ borderRadius: '2px' }}
               >
                 →
               </button>
@@ -94,7 +91,7 @@ export function TestimonialsSection({
 
         {embedUrl && (
           <RevealWrapper>
-            <div className="relative w-full aspect-video overflow-hidden mb-12" style={{ borderRadius: '4px' }}>
+            <div className="relative w-full aspect-video overflow-hidden mb-12">
               <iframe
                 src={embedUrl}
                 title="Testimonial video"

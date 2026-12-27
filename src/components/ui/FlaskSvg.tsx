@@ -1,3 +1,16 @@
+import type { CSSProperties } from 'react';
+
+const BLUE = '1,156,255';
+const ORANGE = '254,84,1';
+
+/** Circle position, and the x of the flask wall its line starts from. Listed in order of appearance. */
+const INGREDIENTS = [
+  { label: 'SEO', x: 68, y: 165, wall: 155, rgb: ORANGE },
+  { label: 'PPC', x: 332, y: 142, wall: 245, rgb: BLUE },
+  { label: 'WEB', x: 58, y: 265, wall: 149, rgb: BLUE },
+  { label: 'SMM', x: 342, y: 245, wall: 247, rgb: ORANGE },
+];
+
 export function FlaskSvg() {
   return (
     <svg viewBox="40 20 320 360" xmlns="http://www.w3.org/2000/svg" width="500" height="525" className="max-w-full h-auto">
@@ -16,22 +29,21 @@ export function FlaskSvg() {
       <circle className="bubble" cx="185" cy="278" r="6" fill="rgba(1,156,255,0.35)" stroke="rgba(1,156,255,0.65)" strokeWidth="1" />
       <circle className="bubble bubble-b2" cx="210" cy="294" r="4" fill="rgba(254,84,1,0.35)" stroke="rgba(254,84,1,0.65)" strokeWidth="1" />
       <circle className="bubble bubble-b3" cx="196" cy="304" r="3" fill="rgba(1,156,255,0.25)" stroke="rgba(1,156,255,0.55)" strokeWidth="1" />
-      {/* satellite nodes */}
-      <circle cx="68" cy="165" r="19" fill="rgba(254,84,1,0.15)" stroke="rgba(254,84,1,0.45)" strokeWidth="1" />
-      <text x="68" y="169" textAnchor="middle" fontFamily="Space Mono,monospace" fontSize="8" fill="rgba(254,84,1,0.9)">SEO</text>
-      <line x1="88" y1="165" x2="155" y2="165" stroke="rgba(254,84,1,0.4)" strokeWidth="1" strokeDasharray="3 4" />
-
-      <circle cx="332" cy="142" r="19" fill="rgba(1,156,255,0.15)" stroke="rgba(1,156,255,0.45)" strokeWidth="1" />
-      <text x="332" y="146" textAnchor="middle" fontFamily="Space Mono,monospace" fontSize="8" fill="rgba(1,156,255,0.9)">PPC</text>
-      <line x1="313" y1="142" x2="245" y2="142" stroke="rgba(1,156,255,0.4)" strokeWidth="1" strokeDasharray="3 4" />
-
-      <circle cx="342" cy="245" r="19" fill="rgba(254,84,1,0.15)" stroke="rgba(254,84,1,0.45)" strokeWidth="1" />
-      <text x="342" y="249" textAnchor="middle" fontFamily="Space Mono,monospace" fontSize="7" fill="rgba(254,84,1,0.9)">SMM</text>
-      <line x1="323" y1="245" x2="245" y2="245" stroke="rgba(254,84,1,0.4)" strokeWidth="1" strokeDasharray="3 4" />
-
-      <circle cx="58" cy="265" r="19" fill="rgba(1,156,255,0.15)" stroke="rgba(1,156,255,0.45)" strokeWidth="1" />
-      <text x="58" y="269" textAnchor="middle" fontFamily="Space Mono,monospace" fontSize="7" fill="rgba(1,156,255,0.9)">WEB</text>
-      <line x1="78" y1="265" x2="155" y2="265" stroke="rgba(1,156,255,0.4)" strokeWidth="1" strokeDasharray="3 4" />
+      {/* ingredients: each circle rides the tip of its line out from the flask */}
+      {INGREDIENTS.map(({ label, x, y, wall, rgb }, i) => {
+        const edge = x < wall ? x + 19 : x - 19;
+        const style = { '--from': `${wall - edge}px`, '--origin': `${wall}px ${y}px`, '--delay': `${0.3 + i * 0.3}s` } as CSSProperties;
+        return (
+          <g key={label} style={style}>
+            <line className="flask-line" x1={wall} y1={y} x2={edge} y2={y} stroke={`rgba(${rgb},0.5)`} strokeWidth="1" strokeDasharray="3 4" />
+            <circle className="flask-drop" cx={edge} cy={y} r="2.5" fill={`rgb(${rgb})`} />
+            <g className="flask-node">
+              <circle cx={x} cy={y} r="19" fill={`rgba(${rgb},0.15)`} stroke={`rgba(${rgb},0.55)`} strokeWidth="1" />
+              <text x={x} y={y + 3} textAnchor="middle" fontFamily="Space Mono,monospace" fontSize="8" fill={`rgb(${rgb})`}>{label}</text>
+            </g>
+          </g>
+        );
+      })}
 
       <text x="200" y="40" textAnchor="middle" fontFamily="Space Mono,monospace" fontSize="9" fill="rgba(1,156,255,0.6)" letterSpacing="1">Mktg + Data + Creative</text>
       <text x="200" y="358" textAnchor="middle" fontFamily="Space Mono,monospace" fontSize="10" fill="rgba(1,156,255,0.7)" letterSpacing="2">→  GROWTH</text>

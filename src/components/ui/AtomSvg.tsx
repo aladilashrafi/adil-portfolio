@@ -1,6 +1,6 @@
 export function AtomSvg() {
   return (
-    <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-label="Portrait of Al Adil Ashrafi">
       {/* orbit paths */}
       <ellipse cx="180" cy="180" rx="140" ry="54" fill="none" stroke="var(--color-border-subtle)" strokeWidth="1" strokeDasharray="4 7" />
       <ellipse cx="180" cy="180" rx="118" ry="50" fill="none" stroke="rgba(254,84,1,0.11)" strokeWidth="1" strokeDasharray="4 7" transform="rotate(60 180 180)" />
@@ -14,7 +14,7 @@ export function AtomSvg() {
       <image
         x="30" y="30"
         width="300" height="300"
-        href="/al-adil-ashrafi-saikat.png"
+        href="/al-adil-ashrafi-saikat.webp"
         preserveAspectRatio="xMidYMid meet"
       />
       <circle cx="180" cy="180" r="150" fill="none" stroke="rgba(1,156,255,0.4)" strokeWidth="1.5" />
