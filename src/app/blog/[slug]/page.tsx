@@ -79,7 +79,6 @@ export default async function BlogPostPage({ params }: Props) {
             <RevealWrapper>
               <span
                 className="font-mono text-[0.7rem] tracking-[0.12em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8"
-                style={{ borderRadius: '2px' }}
               >
                 {post.categories[0].name}
               </span>
@@ -113,7 +112,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="px-6 lg:px-16 pt-16 bg-dark">
           <div className="max-w-[900px] mx-auto">
             <RevealWrapper>
-              <div className="relative w-full aspect-video overflow-hidden" style={{ borderRadius: '3px' }}>
+              <div className="relative w-full aspect-video overflow-hidden">
                 <Image
                   src={post.featuredImageUrl}
                   alt={post.featuredImageAlt || stripHtml(post.title)}

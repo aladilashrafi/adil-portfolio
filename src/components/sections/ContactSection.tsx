@@ -112,7 +112,6 @@ export function ContactSection({ profile }: { profile: any }) {
             <a
               href={`mailto:${email}`}
               className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
-              style={{ borderRadius: '2px' }}
             >
               Email Directly
             </a>
@@ -121,7 +120,6 @@ export function ContactSection({ profile }: { profile: any }) {
               target="_blank"
               rel="noreferrer"
               className="btn-clip-reverse inline-flex items-center gap-2 bg-[rgba(254,84,1,0.12)] text-orange font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-orange hover:text-white"
-              style={{ borderRadius: '2px' }}
             >
               Markimist <span className="arrow" aria-hidden="true">→</span>
             </a>
@@ -132,7 +130,7 @@ export function ContactSection({ profile }: { profile: any }) {
         <RevealWrapper delay={250}>
           <div className="mt-8 text-left">
             {status === 'success' ? (
-              <div role="status" className="bg-[rgba(45,206,137,0.1)] border border-[rgba(45,206,137,0.25)] text-green p-4 text-center text-[0.85rem]" style={{ borderRadius: '2px' }}>
+              <div role="status" className="bg-[rgba(45,206,137,0.1)] border border-[rgba(45,206,137,0.25)] text-green p-4 text-center text-[0.85rem]">
                 ✓ {feedback || 'Thanks! Your message has been sent.'}
               </div>
             ) : (
@@ -150,7 +148,6 @@ export function ContactSection({ profile }: { profile: any }) {
                       value={form.name}
                       onChange={set('name')}
                       className={inputCls}
-                      style={{ borderRadius: '2px' }}
                     />
                   </div>
                   <div>
@@ -165,7 +162,6 @@ export function ContactSection({ profile }: { profile: any }) {
                       value={form.email}
                       onChange={set('email')}
                       className={inputCls}
-                      style={{ borderRadius: '2px' }}
                     />
                   </div>
                 </div>
@@ -182,7 +178,6 @@ export function ContactSection({ profile }: { profile: any }) {
                       value={form.subject}
                       onChange={set('subject')}
                       className={inputCls}
-                      style={{ borderRadius: '2px' }}
                     />
                   </div>
                   <div>
@@ -194,7 +189,7 @@ export function ContactSection({ profile }: { profile: any }) {
                       value={form.budget}
                       onChange={set('budget')}
                       className={`${inputCls} cursor-pointer`}
-                      style={{ borderRadius: '2px', appearance: 'none' }}
+                      style={{ appearance: 'none' }}
                     >
                       <option value="">Select a range</option>
                       {BUDGETS.map((b) => (
@@ -217,7 +212,7 @@ export function ContactSection({ profile }: { profile: any }) {
                     onChange={set('message')}
                     rows={5}
                     className={`${inputCls} resize-none`}
-                    style={{ borderRadius: '2px', height: '120px' }}
+                    style={{ height: '120px' }}
                   />
                 </div>
 
@@ -225,7 +220,6 @@ export function ContactSection({ profile }: { profile: any }) {
                   <div
                     role="alert"
                     className="bg-[rgba(254,84,1,0.1)] border border-[rgba(254,84,1,0.25)] text-orange p-3 text-center text-[0.85rem] mb-4"
-                    style={{ borderRadius: '2px' }}
                   >
                     ✗ {feedback}
                   </div>
@@ -235,7 +229,6 @@ export function ContactSection({ profile }: { profile: any }) {
                   type="submit"
                   disabled={status === 'sending'}
                   className="btn-clip w-full bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase py-3.5 transition-all duration-200 hover:bg-[#0088e0] disabled:opacity-50 disabled:cursor-not-allowed"
-                  style={{ borderRadius: '2px' }}
                 >
                   {status === 'sending' ? 'Sending...' : <>Send Message <span className="arrow" aria-hidden="true">→</span></>}
                 </button>

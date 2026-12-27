@@ -50,7 +50,6 @@ export function AboutSection({ profile }: { profile: any }) {
                         ? 'text-blue border-[rgba(1,156,255,0.3)] bg-[rgba(1,156,255,0.06)]'
                         : 'text-orange border-[rgba(254,84,1,0.3)] bg-[rgba(254,84,1,0.06)]'
                     }`}
-                    style={{ borderRadius: '2px' }}
                   >
                     {tag.label}
                   </span>
@@ -59,7 +58,7 @@ export function AboutSection({ profile }: { profile: any }) {
             </RevealWrapper>
 
             <RevealWrapper delay={400}>
-              <div className="inline-flex items-center gap-2.5 font-mono text-[0.7rem] tracking-[0.1em] uppercase text-green bg-[rgba(45,206,137,0.08)] border border-[rgba(45,206,137,0.2)] px-4 py-2 mt-8 mx-auto md:mx-0" style={{ borderRadius: '2px' }}>
+              <div className="inline-flex items-center gap-2.5 font-mono text-[0.7rem] tracking-[0.1em] uppercase text-green bg-[rgba(45,206,137,0.08)] border border-[rgba(45,206,137,0.2)] px-4 py-2 mt-8 mx-auto md:mx-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-green animate-[pulseDot_1.6s_ease_infinite]" />
                 Open to freelance projects
               </div>

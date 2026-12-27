@@ -17,7 +17,6 @@ function TestimonialCard({ t }: { t: Testimonial }) {
   return (
     <div
       className="bg-dark border border-[rgba(1,156,255,0.08)] p-8 relative flex-shrink-0 w-[85vw] sm:w-[380px] snap-start"
-      style={{ borderRadius: '4px' }}
     >
       <span className="absolute top-6 left-6 text-[3rem] text-[rgba(1,156,255,0.06)] leading-none font-display">"</span>
       <p className="text-[0.92rem] text-muted leading-relaxed relative z-10 mb-8 italic">
@@ -76,7 +75,6 @@ export function TestimonialsSection({
                 onClick={() => scrollBy(-1)}
                 aria-label="Previous testimonials"
                 className="w-10 h-10 flex items-center justify-center border border-[rgba(1,156,255,0.15)] text-muted hover:border-blue hover:text-blue transition-colors duration-200"
-                style={{ borderRadius: '2px' }}
               >
                 ←
               </button>
@@ -84,7 +82,6 @@ export function TestimonialsSection({
                 onClick={() => scrollBy(1)}
                 aria-label="Next testimonials"
                 className="w-10 h-10 flex items-center justify-center border border-[rgba(1,156,255,0.15)] text-muted hover:border-blue hover:text-blue transition-colors duration-200"
-                style={{ borderRadius: '2px' }}
               >
                 →
               </button>
@@ -94,7 +91,7 @@ export function TestimonialsSection({
 
         {embedUrl && (
           <RevealWrapper>
-            <div className="relative w-full aspect-video overflow-hidden mb-12" style={{ borderRadius: '4px' }}>
+            <div className="relative w-full aspect-video overflow-hidden mb-12">
               <iframe
                 src={embedUrl}
                 title="Testimonial video"

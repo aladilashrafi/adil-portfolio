@@ -66,7 +66,7 @@ export function HeroSection({
 
           <div className="max-w-[620px] mx-auto md:mx-0 text-center md:text-left">
             <RevealWrapper>
-              <div className="inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.12em] uppercase text-blue bg-[rgba(1,156,255,0.08)] border border-[rgba(1,156,255,0.22)] px-4 py-1.5 mb-8" style={{ borderRadius: '2px' }}>
+              <div className="inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.12em] uppercase text-blue bg-[rgba(1,156,255,0.08)] border border-[rgba(1,156,255,0.22)] px-4 py-1.5 mb-8">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue animate-[pulseDot_2s_ease_infinite]" />
                 Available · {profile.location || 'Mohammadpur, Dhaka'}
               </div>
@@ -109,7 +109,6 @@ export function HeroSection({
                 <a
                   href="#contact"
                   className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
-                  style={{ borderRadius: '2px' }}
                 >
                   Let's Work <span className="arrow" aria-hidden="true">→</span>
                 </a>
@@ -118,7 +117,6 @@ export function HeroSection({
                   target="_blank"
                   rel="noreferrer"
                   className="btn-clip-reverse inline-flex items-center gap-2 bg-[rgba(254,84,1,0.12)] text-orange font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-orange hover:text-white"
-                  style={{ borderRadius: '2px' }}
                 >
                   View Resume
                 </a>

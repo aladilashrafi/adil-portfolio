@@ -46,7 +46,7 @@ export function IndustriesSection({ section }: { section?: IndustriesSectionData
               return (
                 <span
                   key={industry.slug}
-                  className="group inline-flex items-center gap-3 font-mono text-[0.75rem] tracking-[0.06em] uppercase text-orange bg-[rgba(254,84,1,0.06)] border border-[rgba(254,84,1,0.2)] px-4 py-3 rounded-[2px] hover:bg-[rgba(254,84,1,0.12)] transition-colors duration-200"
+                  className="group inline-flex items-center gap-3 font-mono text-[0.75rem] tracking-[0.06em] uppercase text-orange bg-[rgba(254,84,1,0.06)] border border-[rgba(254,84,1,0.2)] px-4 py-3 hover:bg-[rgba(254,84,1,0.12)] transition-colors duration-200"
                 >
                   <Icon size={20} strokeWidth={1.6} aria-hidden="true" className="shrink-0 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:scale-110" />
                   {industry.name}

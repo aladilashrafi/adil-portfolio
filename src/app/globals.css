@@ -113,7 +113,7 @@
   /* ── SCROLLBAR ── */
   ::-webkit-scrollbar       { width: 3px; }
   ::-webkit-scrollbar-track { background: var(--color-dark-2); }
-  ::-webkit-scrollbar-thumb { background: rgba(1,156,255,.35); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: rgba(1,156,255,.35); }
 }
 
 /* ══════════════════════════════════════════
@@ -250,9 +250,10 @@
     opacity: calc(.34 - var(--r) * .07);
   }
   .stack-icon { width: var(--icon); height: var(--icon); font-size: var(--icon); color: var(--color-blue); transition: color .3s ease-out; }
+  .stack-icon-small { font-size: 1.8rem; color: var(--color-blue); transition: color .3s ease-out; }
   /* Playing: the icon redraws itself in orange while rings ripple outward */
-  [data-playing] .stack-icon { color: var(--color-orange); animation: icon-pop .7s cubic-bezier(.2,.8,.2,1); }
-  [data-playing] .stack-icon :is(path, circle, line, rect, polyline, polygon, ellipse) { stroke-dasharray: 70; animation: icon-draw 1.1s ease-out both; }
+  [data-playing] :is(.stack-icon, .stack-icon-small) { color: var(--color-orange); animation: icon-pop .7s cubic-bezier(.2,.8,.2,1); }
+  [data-playing] :is(.stack-icon, .stack-icon-small) :is(path, circle, line, rect, polyline, polygon, ellipse) { stroke-dasharray: 70; animation: icon-draw 1.1s ease-out both; }
   [data-playing] .stack-ring { animation: ring-ripple 1.8s ease-out calc(var(--r) * .16s) infinite; }
 
   /* Technology orbit: rings turn, chips turn back so logos stay upright */
@@ -409,6 +410,8 @@
   .prose a:hover {
     opacity: 0.8;
   }
+  /* Images pasted into WordPress can carry their own rounding */
+  .prose :is(img, figure, video, iframe, pre, code, table) { border-radius: 0 !important; }
   .prose strong {
     color: var(--color-text);
     font-weight: 600;
@@ -421,14 +424,12 @@
     color: var(--color-orange);
     background: rgba(254, 84, 1, 0.08);
     padding: 0.15em 0.4em;
-    border-radius: 3px;
     font-family: var(--font-mono);
     font-size: 0.875em;
   }
   .prose pre {
     background: var(--color-dark-2);
     border: 1px solid var(--color-border);
-    border-radius: 6px;
     padding: 1.25rem 1.5rem;
     overflow-x: auto;
     margin-bottom: 1.5rem;
@@ -447,7 +448,6 @@
   .prose img {
     max-width: 100%;
     height: auto;
-    border-radius: 4px;
     margin: 2rem 0;
   }
   .prose table {

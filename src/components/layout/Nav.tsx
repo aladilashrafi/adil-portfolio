@@ -117,7 +117,6 @@ export function Nav({ social }: { social: any }) {
             <Link
               href="/#contact"
               className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.7rem] tracking-[0.1em] uppercase whitespace-nowrap px-5 xl:px-7 py-3 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-0.5"
-              style={{ borderRadius: '2px' }}
             >
               Let's Work <span className="arrow" aria-hidden="true">→</span>
             </Link>
@@ -129,7 +128,6 @@ export function Nav({ social }: { social: any }) {
             <Link
               href="/#contact"
               className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.7rem] tracking-[0.1em] uppercase whitespace-nowrap px-5 xl:px-7 py-3 transition-all duration-200 hover:bg-[#0088e0]"
-              style={{ borderRadius: '2px' }}
             >
               Let's Work <span className="arrow" aria-hidden="true">→</span>
             </Link>
@@ -185,7 +183,6 @@ export function Nav({ social }: { social: any }) {
           href="/#contact"
           onClick={() => setMenuOpen(false)}
           className="font-mono text-[0.7rem] tracking-[0.14em] uppercase text-blue border border-blue px-10 py-4 mt-4"
-          style={{ borderRadius: '2px' }}
         >
           Let's Work <span className="arrow" aria-hidden="true">→</span>
         </Link>

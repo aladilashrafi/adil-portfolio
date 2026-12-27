@@ -85,7 +85,7 @@ export default async function BlogPage() {
             </RevealWrapper>
           ) : (
             <RevealWrapper>
-              <div className="text-center py-16 border border-dashed border-[rgba(1,156,255,0.15)]" style={{ borderRadius: '3px' }}>
+              <div className="text-center py-16 border border-dashed border-[rgba(1,156,255,0.15)]">
                 <p className="font-display font-bold text-[1.4rem] text-text mb-2">No posts yet</p>
                 <p className="text-muted text-[0.95rem]">Check back soon for articles and insights.</p>
               </div>

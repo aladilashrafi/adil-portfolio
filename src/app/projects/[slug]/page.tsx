@@ -74,7 +74,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="max-w-[1000px] mx-auto relative z-10">
           {project.badge && (
             <RevealWrapper>
-              <span className="font-mono text-[0.7rem] tracking-[0.12em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8" style={{ borderRadius: '2px' }}>
+              <span className="font-mono text-[0.7rem] tracking-[0.12em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8">
                 {project.badge}
               </span>
             </RevealWrapper>
@@ -107,7 +107,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="px-6 lg:px-16 pt-16 bg-dark">
         <div className="max-w-[1200px] mx-auto">
           <RevealWrapper>
-            <div className="relative w-full aspect-video overflow-hidden" style={{ borderRadius: '3px' }}>
+            <div className="relative w-full aspect-video overflow-hidden">
               {project.image_url ? (
                 <Image
                   src={project.image_url}
