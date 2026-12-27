@@ -100,12 +100,13 @@ adil-portfolio/
 │   │   │   ├── Nav.tsx               # Sticky navigation bar
 │   │   │   └── Footer.tsx            # Site footer
 │   │   ├── sections/
-│   │   │   ├── HeroSection.tsx       # Full-screen hero with stats & atom SVG
+│   │   │   ├── HeroSection.tsx       # Intro, stats, atom SVG and client strip
 │   │   │   ├── AboutSection.tsx      # About / bio section
 │   │   │   ├── ServicesSection.tsx   # Services offered
 │   │   │   ├── ExperienceSection.tsx # Timeline of work + skills
 │   │   │   ├── ProjectsSection.tsx   # Featured projects grid
-│   │   │   ├── ClientsSection.tsx    # Client logo strip
+│   │   │   ├── ClientStrip.tsx       # "Worked with" logo strip, shown inside the hero
+│   │   │   ├── BlogSection.tsx       # Latest posts on the homepage
 │   │   │   ├── TestimonialsSection.tsx # Client testimonials
 │   │   │   └── ContactSection.tsx    # Contact form + social links
 │   │   └── ui/
@@ -132,16 +133,17 @@ The main landing page. Fetches all portfolio data via `getPortfolioData()` (`src
 
 Sections rendered (in order):
 1. **Nav** — Sticky top navigation
-2. **Hero** — Name, tagline, stats (4+ years, 30+ brands, 3 products), CTA buttons
+2. **Hero** — Name, tagline, stats (4+ years, 30+ brands, 3 products), CTA buttons, "Worked with" client strip
 3. **About** — Bio and background
 4. **Services** — Services offered, sourced from CMS
 5. **Experience** — Work/education timeline + skill progress bars
 6. **Projects** — Up to 6 featured client projects, with a link to `/projects`
 7. **Associated Ventures** — Markimist, Bangla Track, Omega Mart and Goynar Sur (see `src/lib/ventures.ts`)
-8. **Clients** — Client logo strip
-9. **Testimonials** — Client quotes carousel/grid
-10. **Contact** — Contact form + direct email/social links
-11. **Footer**
+8. **Industries** — Industries served
+9. **Blog** — Latest four posts, with a link to `/blog`
+10. **Testimonials** — Client quotes carousel/grid
+11. **Contact** — Contact form + direct email/social links
+12. **Footer**
 
 ### `/projects` — Project Listing
 

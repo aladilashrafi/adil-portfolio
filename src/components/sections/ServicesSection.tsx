@@ -7,7 +7,7 @@ export function ServicesSection({ services }: { services: Service[] }) {
   if (!services || services.length === 0) return null;
 
   return (
-    <section id="services" className="px-6 lg:px-16 py-24 bg-dark">
+    <section id="services" className="px-6 lg:px-16 py-16 lg:py-20 bg-dark">
       <div className="max-w-[1200px] mx-auto">
         <SectionHeader 
           label="Services" 
@@ -42,13 +42,13 @@ function ServiceCard({ svc }: { svc: Service; index: number }) {
         className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
       />
 
-      <p className="font-mono text-[0.58rem] tracking-[0.16em] text-orange mb-4">
+      <p className="font-mono text-[0.69rem] tracking-[0.16em] text-orange mb-4">
         {svc.num}
       </p>
 
       <DynamicIcon 
         name={svc.icon} 
-        className="text-[1.8rem] mb-3 block text-blue"
+        className="text-[1.8rem] mb-3 block text-blue transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:text-orange"
         size={32}
         strokeWidth={1.5}
       />

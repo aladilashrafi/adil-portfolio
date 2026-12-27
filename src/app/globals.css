@@ -15,7 +15,7 @@
   --color-blue: #0175bf;
   --color-blue-dark: #0088e0;
   --color-orange: #cb4301;
-  --color-green: #2dce89;
+  --color-green: #0f8053;
 
   /* Light Theme Colors (Default) */
   --color-dark: #ffffff;
@@ -42,13 +42,6 @@
 
   --font-syne: var(--font-outfit), sans-serif;
   --font-baskerville: var(--font-dm-sans), sans-serif;
-
-  --animate-marquee: marquee 25s linear infinite;
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
 }
 
 /* ══════════════════════════════════════════
@@ -63,6 +56,7 @@
        orange already clears contrast comfortably and looks correct. */
     --color-blue: #019cff;
     --color-orange: #fe5401;
+    --color-green: #2dce89;
 
     /* Dark Theme Colors */
     --color-dark: #050c14;
@@ -92,7 +86,14 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 64px;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+  #main:focus { outline: none; }
 
   body {
     background-color: var(--color-dark);
@@ -126,10 +127,11 @@
     top: 0;
     left: 0;
     height: 2px;
-    width: 0%;
+    width: 100%;
     background: linear-gradient(90deg, var(--color-blue), var(--color-orange));
     z-index: 300;
-    transition: width .08s linear;
+    transform: scaleX(0);
+    transform-origin: left;
   }
 
   /* Clip Path Button (kept from original design) */
@@ -141,6 +143,88 @@
   .btn-clip-reverse {
     clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   }
+
+  /* Clipped shapes cut off an outer focus ring, so theirs sits inside. */
+  .btn-clip:focus-visible { outline-color: #fff; outline-offset: -5px; }
+  .btn-clip-reverse:focus-visible { outline-color: var(--color-orange); outline-offset: -5px; }
+  .btn-clip:active, .btn-clip-reverse:active { transform: scale(.97); }
+
+  /* Skip link, visible only on keyboard focus */
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 400;
+    padding: 12px 20px;
+    background: var(--color-blue);
+    color: #fff;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: none; }
+
+  /* Arrows step forward when their link, button or card is hovered */
+  .arrow { display: inline-block; transition: transform .2s ease-out; }
+  a:hover > .arrow, button:hover > .arrow, .group:hover .arrow, .group:focus-within .arrow { transform: translateX(5px); }
+
+  /* Underline that draws from the left */
+  .underline-grow {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
+    transition: background-size .25s ease-out;
+    padding-bottom: 2px;
+  }
+  a:hover > .underline-grow, a.underline-grow:hover, .group:hover .underline-grow, a:focus-visible .underline-grow { background-size: 100% 1.5px; }
+
+  .nav-link { position: relative; padding: 14px 0; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 6px;
+    height: 2px;
+    background: var(--color-blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease-out;
+  }
+  .nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); }
+
+  /* Cut-corner card: the outer layer draws the edge, the inner one the surface */
+  .cut-card, .cut-card-inner { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+  .cut-card { padding: 1px; background: color-mix(in srgb, var(--color-blue) 22%, var(--color-dark)); transition: background-color .2s ease-out, transform .2s ease-out; }
+  .cut-card:hover, .cut-card:focus-within { background: var(--color-blue); }
+  .card-link:focus-visible { outline: none; }
+  .card-link:focus-visible::after { outline: 2px solid var(--color-blue); outline-offset: -4px; }
+
+  /* Glow that follows the mouse across a card */
+  .spot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-blue) 14%, transparent), transparent 70%);
+    transition: opacity .25s ease-out;
+  }
+  .spot { position: relative; }
+  .spot-orange::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-orange) 13%, transparent), transparent 70%); }
+  @media (hover: hover) { [data-spot]:hover .spot::before, .spot[data-spot]:hover::before { opacity: 1; } }
+
+  /* Endless strips (clients, tech stack): pause on hover, fade at the edges */
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .marquee-track { display: flex; align-items: center; width: max-content; animation: marquee 45s linear infinite; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+  .client-logo {
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+    filter: grayscale(1);
+    opacity: .75;
+    transition: filter .25s ease-out, opacity .25s ease-out;
+  }
+  .group:hover .client-logo { filter: none; opacity: 1; }
 
   /* Placeholder gradient for missing featured images. A fixed alpha wash
      reads as a moody accent on the dark background but nearly disappears
@@ -168,20 +252,11 @@
     background-clip: text;
   }
 
-  /* Skill Bar */
-  .skill-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--color-blue), rgba(254,84,1,.8));
-    border-radius: 2px;
-    width: 0;
-    transition: width 1.2s cubic-bezier(.25,.46,.45,.94);
-  }
-
   /* Reveal Animation */
   .reveal {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity .65s ease, transform .65s ease;
+    transform: translateY(16px);
+    transition: opacity .4s ease-out, transform .4s ease-out;
   }
   .reveal.visible {
     opacity: 1;
@@ -316,6 +391,8 @@
 /* ══════════════════════════════════════════
    KEYFRAMES — outside layers (global)
 ══════════════════════════════════════════ */
+@keyframes marquee { to { transform: translateX(-50%); } }
+
 @keyframes pulseDot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50%      { opacity: .4; transform: scale(.65); }
@@ -338,3 +415,18 @@
 .oa1 { animation: orb1 8s linear infinite;  transform-origin: 180px 180px; }
 .oa2 { animation: orb2 11s linear infinite; transform-origin: 180px 180px; }
 .oa3 { animation: orb1 15s linear infinite; transform-origin: 180px 180px; }
+
+/* ══════════════════════════════════════════
+   REDUCED MOTION — show everything, move nothing
+══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 16px; }
+  .marquee-track [data-duplicate] { display: none; }
+}

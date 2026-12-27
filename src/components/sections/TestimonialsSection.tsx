@@ -33,7 +33,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
         )}
         <div>
           <h4 className="font-display font-bold text-sm text-text">{t.author}</h4>
-          <p className="font-mono text-[0.58rem] tracking-[0.05em] uppercase text-blue mt-0.5">
+          <p className="font-mono text-[0.69rem] tracking-[0.05em] uppercase text-blue mt-0.5">
             {t.title} · {t.company}
           </p>
         </div>
@@ -62,7 +62,7 @@ export function TestimonialsSection({
   };
 
   return (
-    <section id="testimonials" className="px-6 lg:px-16 py-24 bg-dark-2">
+    <section id="testimonials" className="px-6 lg:px-16 py-16 lg:py-20 bg-dark-2">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-4">
           <SectionHeader

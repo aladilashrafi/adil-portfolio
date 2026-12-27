@@ -22,10 +22,10 @@ export default async function ProjectsPage() {
       <Nav social={profile.social} />
       
       {/* Page Header */}
-      <section className="px-6 lg:px-16 pt-40 pb-10 bg-dark-2 border-b border-[rgba(1,156,255,0.08)]">
+      <section className="px-6 lg:px-16 pt-36 pb-14 bg-dark-2 border-b border-[rgba(1,156,255,0.08)]">
         <div className="max-w-[1200px] mx-auto text-center">
           <RevealWrapper>
-            <p className="font-mono text-[0.65rem] tracking-[0.22em] uppercase text-orange flex items-center justify-center gap-3 mb-6">
+            <p className="font-mono text-[0.7rem] tracking-[0.12em] uppercase text-orange flex items-center justify-center gap-3 mb-6">
               <span className="w-8 h-px bg-orange inline-block" />
               Portfolio
               <span className="w-8 h-px bg-orange inline-block" />
@@ -48,9 +48,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* Projects Grid */}
-      <div className="-mt-16">
-        <ProjectsSection projects={getClientProjects(projects)} />
-      </div>
+      <ProjectsSection projects={getClientProjects(projects)} />
 
       <VenturesSection ventures={getVentures(projects)} />
 

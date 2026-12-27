@@ -2,6 +2,7 @@ import { getPortfolioData } from '@/lib/api';
 import { getPosts } from '@/lib/wp-posts';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
+import { PostMeta } from '@/components/sections/BlogSection';
 import { RevealWrapper } from '@/components/ui/RevealWrapper';
 import { stripHtml } from '@/lib/text';
 import Image from 'next/image';
@@ -26,7 +27,7 @@ export default async function BlogPage() {
       <section className="px-6 lg:px-16 pt-40 pb-10 bg-dark-2 border-b border-[rgba(1,156,255,0.08)]">
         <div className="max-w-[1200px] mx-auto text-center">
           <RevealWrapper>
-            <p className="font-mono text-[0.65rem] tracking-[0.22em] uppercase text-orange flex items-center justify-center gap-3 mb-6">
+            <p className="font-mono text-[0.7rem] tracking-[0.12em] uppercase text-orange flex items-center justify-center gap-3 mb-6">
               <span className="w-8 h-px bg-orange inline-block" />
               Writing
               <span className="w-8 h-px bg-orange inline-block" />
@@ -55,42 +56,29 @@ export default async function BlogPage() {
         <div className="max-w-[1200px] mx-auto">
           {posts.length > 0 ? (
             <RevealWrapper delay={100}>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
                 {posts.map((post) => (
-                  <article
-                    key={post.id}
-                    className="group bg-dark-2 border border-[rgba(1,156,255,0.08)] relative overflow-hidden transition-all duration-300 hover:border-[rgba(1,156,255,0.25)] hover:-translate-y-1 flex flex-col h-full"
-                    style={{ borderRadius: '3px' }}
-                  >
-                    <Link href={`/blog/${post.slug}`} className="absolute inset-0 z-0" />
-
-                    <div className="relative w-full aspect-[16/10] overflow-hidden pointer-events-none">
+                  <article key={post.id} className="group relative">
+                    <div className="relative w-full aspect-video overflow-hidden mb-5">
                       {post.featuredImageUrl ? (
                         <Image
                           src={post.featuredImageUrl}
-                          alt={post.featuredImageAlt || post.title}
+                          alt={post.featuredImageAlt}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                         />
                       ) : (
                         <div className="image-fallback-gradient absolute inset-0" />
                       )}
                     </div>
-
-                    <div className="relative z-10 pointer-events-none p-7 flex-1 flex flex-col">
-                      {post.categories.length > 0 && (
-                        <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-orange mb-4">
-                          {post.categories[0].name}
-                        </p>
-                      )}
-                      <h3 className="font-display font-bold text-[1.25rem] text-text leading-tight mb-3">
-                        {post.title}
-                      </h3>
-                      <p className="text-[0.84rem] text-muted leading-[1.65] line-clamp-3">
-                        {stripHtml(post.excerpt)}
-                      </p>
-                    </div>
+                    <PostMeta post={post} />
+                    <h2 className="font-display font-bold text-[1.25rem] text-text leading-[1.3] mb-2">
+                      <Link href={`/blog/${post.slug}`} className="underline-grow after:absolute after:inset-0">
+                        {stripHtml(post.title)}
+                      </Link>
+                    </h2>
+                    <p className="text-[0.9rem] text-muted leading-[1.65] line-clamp-3">{stripHtml(post.excerpt)}</p>
                   </article>
                 ))}
               </div>

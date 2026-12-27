@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function NotFound() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-8 relative z-10">
-      <p className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-blue mb-4 flex items-center gap-3">
+      <p className="font-mono text-[0.7rem] tracking-[0.14em] uppercase text-blue mb-4 flex items-center gap-3">
         <span className="w-6 h-px bg-blue" /> Error 404
       </p>
       <h1 className="font-display font-extrabold leading-none tracking-tight gradient-text mb-6"

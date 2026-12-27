@@ -50,6 +50,7 @@ const DynamicIcon = ({ name, className, size, strokeWidth, ...props }: IconProps
   // Normalize name: "RocketLaunch", "rocket-launch", "rocket launch" -> "rocket-launch"
   const iconName = trimmedName
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([a-z])([0-9])/g, (m, a, b, i, str) => (/[0-9]/.test(str[i - 1] ?? '') ? m : `${a}-${b}`)) // "Share2" -> "share-2", keeps "2x2"
     .toLowerCase()
     .replace(/\s+/g, '-')
     .replace(/[^a-z0-9-]/g, '') as keyof typeof dynamicIconImports;

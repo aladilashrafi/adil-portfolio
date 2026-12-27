@@ -31,14 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${CANONICAL_BLOG_BASE}/${post.slug}`;
 
   return {
-    title: `${post.title} | Al Adil Ashrafi`,
+    title: `${stripHtml(post.title)} | Al Adil Ashrafi`,
     description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       url: canonicalUrl,
-      title: post.title,
+      title: stripHtml(post.title),
       description,
       type: 'article',
       publishedTime: post.date,
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title: stripHtml(post.title),
       description,
       images: [ogImage],
     },
@@ -78,7 +78,7 @@ export default async function BlogPostPage({ params }: Props) {
           {post.categories.length > 0 && (
             <RevealWrapper>
               <span
-                className="font-mono text-[0.62rem] tracking-[0.16em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8"
+                className="font-mono text-[0.7rem] tracking-[0.12em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8"
                 style={{ borderRadius: '2px' }}
               >
                 {post.categories[0].name}
@@ -91,7 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
               className="font-display font-extrabold leading-[1.05] tracking-tight text-text mb-6"
               style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.5rem)' }}
             >
-              {post.title}
+              {stripHtml(post.title)}
             </h1>
           </RevealWrapper>
 
@@ -116,7 +116,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="relative w-full aspect-video overflow-hidden" style={{ borderRadius: '3px' }}>
                 <Image
                   src={post.featuredImageUrl}
-                  alt={post.featuredImageAlt || post.title}
+                  alt={post.featuredImageAlt || stripHtml(post.title)}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 900px"

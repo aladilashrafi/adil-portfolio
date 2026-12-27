@@ -1,7 +1,10 @@
 import { RevealWrapper } from '@/components/ui/RevealWrapper';
 import { AtomSvg } from '@/components/ui/AtomSvg';
 import DynamicIcon from '@/components/ui/DynamicIcon';
-import type { HighlightedCards } from '@/lib/api';
+import { CountUp } from '@/components/ui/CountUp';
+import { Tilt } from '@/components/ui/Tilt';
+import { ClientStrip } from '@/components/sections/ClientStrip';
+import type { Client, HighlightedCards } from '@/lib/api';
 
 const FALLBACK_STATS = [
   { id: 'years', title: '4+', subtitle: 'Years of Experience', icon: '' },
@@ -13,17 +16,19 @@ export function HeroSection({
   resumeUrl,
   profile,
   highlightedCards,
+  clients,
 }: {
   resumeUrl: string | null;
   profile: any;
   highlightedCards?: HighlightedCards;
+  clients: Client[];
 }) {
   const nameParts = (profile.name || 'Al Adil Ashrafi').split(' ');
   const firstName = nameParts.slice(0, -1).join(' ');
   const lastName = nameParts.slice(-1)[0];
 
   return (
-    <section id="hero" className="min-h-screen flex items-center px-6 lg:px-16 pt-32 pb-20 relative overflow-hidden">
+    <section id="hero" className="px-6 lg:px-16 pt-28 lg:pt-32 relative overflow-hidden">
       {/* Background grid */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -53,15 +58,15 @@ export function HeroSection({
       />
 
       <div className="max-w-[1200px] mx-auto w-full relative">
-        {/* Mobile Atom (subtle background visual) */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] opacity-[0.35] pointer-events-none md:hidden">
-          <AtomSvg />
-        </div>
+        <div className="grid grid-cols-1 md:grid-cols-[1.15fr_1fr] lg:grid-cols-2 items-center gap-4 md:gap-8 relative z-10">
+          {/* Portrait: above the text on phones, beside it from tablet up */}
+          <Tilt className="order-first md:order-last flex justify-center w-[210px] md:w-full max-w-[560px] mx-auto aspect-square">
+            <AtomSvg />
+          </Tilt>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10 relative z-10">
           <div className="max-w-[620px] mx-auto md:mx-0 text-center md:text-left">
             <RevealWrapper>
-              <div className="inline-flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.16em] uppercase text-blue bg-[rgba(1,156,255,0.08)] border border-[rgba(1,156,255,0.22)] px-4 py-1.5 mb-8" style={{ borderRadius: '2px' }}>
+              <div className="inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.12em] uppercase text-blue bg-[rgba(1,156,255,0.08)] border border-[rgba(1,156,255,0.22)] px-4 py-1.5 mb-8" style={{ borderRadius: '2px' }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-blue animate-[pulseDot_2s_ease_infinite]" />
                 Available · {profile.location || 'Mohammadpur, Dhaka'}
               </div>
@@ -86,7 +91,7 @@ export function HeroSection({
             </RevealWrapper>
 
             <RevealWrapper delay={300}>
-              <p className="font-mono text-[0.68rem] lg:text-[0.72rem] tracking-[0.08em] text-muted flex items-center justify-center md:justify-start gap-3 mb-7">
+              <p className="font-mono text-[0.72rem] lg:text-[0.72rem] tracking-[0.08em] text-muted flex items-center justify-center md:justify-start gap-3 mb-7">
                 <span className="w-5 lg:w-7 h-px bg-muted inline-block" />
                 Mktg + Sales = Growth
               </p>
@@ -100,13 +105,13 @@ export function HeroSection({
             </RevealWrapper>
 
             <RevealWrapper delay={500}>
-              <div className="flex gap-4 justify-center md:justify-start flex-wrap mb-12">
+              <div className="flex gap-4 justify-center md:justify-start flex-wrap mb-10">
                 <a
                   href="#contact"
                   className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
                   style={{ borderRadius: '2px' }}
                 >
-                  Let's Work →
+                  Let's Work <span className="arrow" aria-hidden="true">→</span>
                 </a>
                 <a
                   href={resumeUrl || '#'}
@@ -121,16 +126,16 @@ export function HeroSection({
             </RevealWrapper>
 
             <RevealWrapper delay={600}>
-              <div className="flex flex-wrap gap-6 lg:gap-10 justify-center md:justify-start pt-7 border-t border-[rgba(1,156,255,0.1)]">
+              <div className="grid grid-cols-3 gap-4 md:flex md:gap-8 lg:gap-10 pt-7 border-t border-[rgba(1,156,255,0.1)]">
                 {(highlightedCards?.cards?.length ? highlightedCards.cards : FALLBACK_STATS).map((card) => (
-                  <div key={card.id} className="text-center">
+                  <div key={card.id} className="text-center md:text-left">
                     {card.icon && (
-                      <DynamicIcon name={card.icon} className="text-blue mb-1.5 mx-auto" size={20} strokeWidth={1.75} />
+                      <DynamicIcon name={card.icon} className="text-blue mb-1.5 mx-auto md:mx-0" size={20} strokeWidth={1.75} />
                     )}
                     <div className="font-display font-extrabold text-[1.8rem] lg:text-[2rem] text-blue leading-none mb-1">
-                      {card.title}
+                      <CountUp value={card.title} />
                     </div>
-                    <div className="font-mono text-[0.55rem] lg:text-[0.6rem] tracking-[0.14em] uppercase text-muted max-w-[150px] mx-auto">
+                    <div className="font-mono text-[0.7rem] tracking-[0.04em] text-muted leading-[1.45]">
                       {card.subtitle}
                     </div>
                   </div>
@@ -139,13 +144,11 @@ export function HeroSection({
             </RevealWrapper>
           </div>
 
-          {/* Atom SVG Col */}
-          <div className="relative hidden md:flex justify-center">
-            <div className="w-[450px] lg:w-[600px] h-[450px] lg:h-[600px]">
-              <AtomSvg />
-            </div>
-          </div>
         </div>
+
+        <RevealWrapper delay={250}>
+          <ClientStrip clients={clients} />
+        </RevealWrapper>
       </div>
     </section>
   );

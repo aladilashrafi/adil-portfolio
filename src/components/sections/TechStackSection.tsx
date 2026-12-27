@@ -9,7 +9,7 @@ export function TechStackSection({ section }: { section?: TechStackSectionData }
   const doubled = [...items, ...items];
 
   return (
-    <section id="tech-stack" className="px-6 lg:px-16 py-24 bg-dark-2 border-t border-[rgba(1,156,255,0.08)]">
+    <section id="tech-stack" className="px-6 lg:px-16 py-16 lg:py-20 bg-dark-2 border-t border-[rgba(1,156,255,0.08)]">
       <div className="max-w-[1200px] mx-auto mb-12">
         <SectionHeader
           label={section?.subtitle || 'Toolkit'}
@@ -19,12 +19,14 @@ export function TechStackSection({ section }: { section?: TechStackSectionData }
       </div>
 
       <RevealWrapper>
-        <div className="overflow-hidden border-t border-b border-[rgba(1,156,255,0.08)] py-8 -mx-6 lg:-mx-16">
-          <div className="flex gap-4 animate-marquee items-center" style={{ width: 'max-content' }}>
+        <div className="overflow-hidden border-t border-b border-[rgba(1,156,255,0.08)] py-6 -mx-6 lg:-mx-16 marquee">
+          <div className="marquee-track">
             {doubled.map((tech, i) => (
               <span
                 key={`${tech.slug}-${i}`}
-                className="font-mono text-[0.7rem] tracking-[0.08em] uppercase text-text bg-[rgba(1,156,255,0.06)] border border-[rgba(1,156,255,0.15)] px-4 py-2.5 whitespace-nowrap hover:border-blue hover:text-blue transition-colors duration-200"
+                data-duplicate={i >= items.length ? '' : undefined}
+                aria-hidden={i >= items.length}
+                className="mr-4 font-mono text-[0.7rem] tracking-[0.08em] uppercase text-text bg-[rgba(1,156,255,0.06)] border border-[rgba(1,156,255,0.15)] px-4 py-2.5 whitespace-nowrap hover:border-blue hover:text-blue transition-colors duration-200"
                 style={{ borderRadius: '3px' }}
               >
                 {tech.name}

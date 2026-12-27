@@ -7,7 +7,7 @@ export function IndustriesSection({ section }: { section?: IndustriesSectionData
   if (items.length === 0) return null;
 
   return (
-    <section id="industries" className="px-6 lg:px-16 py-24 bg-dark">
+    <section id="industries" className="px-6 lg:px-16 py-16 lg:py-20 bg-dark">
       <div className="max-w-[1200px] mx-auto">
         <SectionHeader
           label={section?.subtitle || 'Domains'}
