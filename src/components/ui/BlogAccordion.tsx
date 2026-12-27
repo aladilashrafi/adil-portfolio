@@ -1,5 +1,6 @@
 'use client';
 
+import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -16,10 +17,12 @@ export interface AccordionPost {
 
 /** Moving across several titles should not open every one of them. */
 const HOVER_DELAY = 90;
+const CLOSED = -1;
 
 /**
  * One article is open at a time. Hovering, tapping or tabbing to a title opens
- * it and closes the other; choosing the open title goes to the article. Every
+ * it and closes the other; choosing the open title goes to the article. The
+ * chevron only opens and closes. Every
  * panel has the same height, so the list never jumps under the mouse.
  */
 export function BlogAccordion({ posts }: { posts: AccordionPost[] }) {
@@ -44,35 +47,49 @@ export function BlogAccordion({ posts }: { posts: AccordionPost[] }) {
             }}
             onPointerLeave={() => clearTimeout(timer.current)}
           >
-            <h3>
-              <Link
-                href={post.href}
-                onPointerDown={() => { wasOpen.current = isOpen; }}
-                onFocus={(e) => { if (e.target.matches(':focus-visible')) setOpen(i); }}
-                onClick={(e) => {
-                  // First tap opens the card, the next one follows the link.
-                  if (e.detail > 0 && !wasOpen.current) {
-                    e.preventDefault();
-                    setOpen(i);
-                  }
-                }}
-                className="group grid grid-cols-[1fr_auto] md:grid-cols-[220px_1fr_auto] gap-x-6 gap-y-2 items-baseline py-6"
+            <div className="flex items-center gap-4 md:gap-6">
+              <h3 className="flex-1 min-w-0">
+                <Link
+                  href={post.href}
+                  onPointerDown={() => { wasOpen.current = isOpen; }}
+                  onFocus={(e) => { if (e.target.matches(':focus-visible')) setOpen(i); }}
+                  onClick={(e) => {
+                    // First tap opens the card, the next one follows the link.
+                    if (e.detail > 0 && !wasOpen.current) {
+                      e.preventDefault();
+                      setOpen(i);
+                    }
+                  }}
+                  className="grid md:grid-cols-[220px_1fr] gap-x-6 gap-y-2 items-baseline py-6"
+                >
+                  <span className="font-mono font-normal text-[0.72rem] tracking-[0.04em] text-orange">{post.category}</span>
+                  <span className={`font-display font-bold text-[1.15rem] lg:text-[1.4rem] leading-[1.3] tracking-tight transition-colors duration-200 ${isOpen ? 'text-blue' : 'text-text'}`}>
+                    {post.title}
+                  </span>
+                </Link>
+              </h3>
+              {/* Down opens the card below, up folds it away. */}
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`post-${post.id}`}
+                aria-label={`${isOpen ? 'Collapse' : 'Expand'}: ${post.title}`}
+                onPointerDown={() => clearTimeout(timer.current)}
+                onClick={() => setOpen(isOpen ? CLOSED : i)}
+                className={`w-11 h-11 shrink-0 grid place-items-center border transition-colors duration-200 ${isOpen ? 'border-blue text-blue' : 'border-[rgba(1,156,255,0.22)] text-muted hover:border-blue hover:text-blue'}`}
               >
-                <span className="font-mono font-normal text-[0.72rem] tracking-[0.04em] text-orange col-span-2 md:col-span-1">{post.category}</span>
-                <span className={`font-display font-bold text-[1.15rem] lg:text-[1.4rem] leading-[1.3] tracking-tight transition-colors duration-200 ${isOpen ? 'text-blue' : 'text-text'}`}>
-                  {post.title}
-                </span>
-                <span aria-hidden="true" className={`text-blue text-xl leading-none transition-transform duration-300 ${isOpen ? 'rotate-90' : ''}`}>→</span>
-              </Link>
-            </h3>
+                <ChevronDown size={20} aria-hidden="true" className={`transition-transform duration-300 ease-out ${isOpen ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
 
             <div
+              id={`post-${post.id}`}
               inert={!isOpen}
               className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
             >
               <div className="overflow-hidden">
                 <div className="grid md:grid-cols-[minmax(0,320px)_1fr] lg:grid-cols-[420px_1fr] gap-5 md:gap-8 lg:gap-10 pb-8 lg:pl-[244px]">
-                  <Link href={post.href} tabIndex={-1} aria-hidden="true" className="group relative block w-full aspect-video overflow-hidden rounded-[4px]">
+                  <Link href={post.href} tabIndex={-1} aria-hidden="true" className="group relative block w-full aspect-video overflow-hidden">
                     {post.image ? (
                       <Image
                         src={post.image}

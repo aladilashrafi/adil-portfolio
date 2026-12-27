@@ -137,7 +137,7 @@ Sections rendered (in order):
 3. **About** — Bio and background
 4. **Services** — Services offered, sourced from CMS, as cards that stack while scrolling
 5. **Experience** — Work timeline with a marker that follows the scroll, education, skill bars
-6. **Tech Stack** — Logos on an orbit plus a named list (logo files in `public/tech`, mapped in `src/lib/tech-logos.ts`)
+6. **Tech Stack** — Logos on an orbit, one per brand (logo files in `public/tech`, mapped in `src/lib/tech-logos.ts`)
 7. **Projects** — All client projects in two rows that drift in opposite directions, with a link to `/projects`
 8. **Associated Ventures** — Markimist, Bangla Track, Omega Mart and Goynar Sur (see `src/lib/ventures.ts`)
 9. **Industries** — Industries served, with icons (mapped in `IndustriesSection.tsx`)

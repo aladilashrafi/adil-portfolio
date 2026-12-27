@@ -8,7 +8,8 @@ const MAX_DEPTH = 3;
 /**
  * Cards that pin below the menu while the next one slides over them. The pinning
  * is CSS (`.stack-item`); this only shrinks a card as it gets covered and drifts
- * its artwork (`--drift`) for a parallax feel.
+ * its artwork (`--drift`) for a parallax feel, and plays the artwork of the card
+ * that is hovered or tapped (`data-playing`).
  */
 export function StackCards({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLOListElement>(null);
@@ -46,6 +47,41 @@ export function StackCards({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const list = ref.current;
+    if (!list) return;
+    let playing: Element | null = null;
+
+    const play = (card: Element | null) => {
+      if (card === playing) return;
+      playing?.removeAttribute('data-playing');
+      card?.setAttribute('data-playing', '');
+      playing = card;
+    };
+    const cardAt = (e: PointerEvent) => (e.target as Element).closest('.stack-card');
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') play(cardAt(e));
+    };
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') play(null);
+    };
+    // A tap starts the card, a second tap stops it.
+    const onClick = (e: MouseEvent) => {
+      if ((e as PointerEvent).pointerType === 'mouse') return;
+      const card = cardAt(e as PointerEvent);
+      play(card === playing ? null : card);
+    };
+
+    list.addEventListener('pointerover', onOver);
+    list.addEventListener('pointerleave', onLeave);
+    list.addEventListener('click', onClick);
+    return () => {
+      list.removeEventListener('pointerover', onOver);
+      list.removeEventListener('pointerleave', onLeave);
+      list.removeEventListener('click', onClick);
     };
   }, []);
 

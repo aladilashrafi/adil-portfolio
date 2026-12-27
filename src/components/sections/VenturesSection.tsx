@@ -47,7 +47,7 @@ function VentureCard({ venture, tabIndex }: { venture: Project; tabIndex?: numbe
 
   return (
     <article className="group relative w-[300px] sm:w-[430px] lg:w-[520px] h-full flex flex-col">
-      <div className="overflow-hidden rounded-[6px] border border-[rgba(254,84,1,0.25)] bg-dark transition-colors duration-200 group-hover:border-orange">
+      <div className="overflow-hidden border border-[rgba(254,84,1,0.25)] bg-dark transition-colors duration-200 group-hover:border-orange">
         <div className="flex items-center gap-1.5 px-4 h-[46px] border-b border-[rgba(1,156,255,0.12)]">
           <span className="w-2 h-2 rounded-full bg-orange" />
           <span className="w-2 h-2 rounded-full bg-blue" />

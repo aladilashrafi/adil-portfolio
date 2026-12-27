@@ -20,7 +20,7 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
     <section id="projects" className="py-16 lg:py-20 bg-dark overflow-hidden">
       <div className="px-6 lg:px-16">
         <div className="max-w-[1200px] mx-auto">
-          <SectionHeader label="Projects" title="Case studies &" titleAccent="formulas" />
+          <SectionHeader label="Projects" title="Formulas That" titleAccent="Brought Results" />
         </div>
       </div>
 
@@ -59,7 +59,7 @@ function ProjectTile({ project, tabIndex }: { project: Project; tabIndex?: numbe
   return (
     <article className="group w-[280px] sm:w-[360px] lg:w-[420px]">
       <Link href={`/projects/${project.slug}`} tabIndex={tabIndex} className="block">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[rgba(1,156,255,0.2)] transition-colors duration-200 group-hover:border-blue">
+        <div className="relative aspect-[16/10] overflow-hidden border border-[rgba(1,156,255,0.2)] transition-colors duration-200 group-hover:border-blue">
           {project.image_url ? (
             <Image
               src={project.image_url}
@@ -73,7 +73,7 @@ function ProjectTile({ project, tabIndex }: { project: Project; tabIndex?: numbe
           )}
           <span
             aria-hidden="true"
-            className="absolute right-3 bottom-3 bg-[#050c14] text-white font-mono text-[0.72rem] px-3.5 py-2 rounded-[3px] opacity-0 translate-y-2 transition-[opacity,transform] duration-200 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0"
+            className="absolute right-3 bottom-3 bg-[#050c14] text-white font-mono text-[0.72rem] px-3.5 py-2 opacity-0 translate-y-2 transition-[opacity,transform] duration-200 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0"
           >
             View project ↗
           </span>
@@ -95,7 +95,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   return (
     <section id="projects" className="px-6 lg:px-16 py-16 lg:py-20 bg-dark">
       <div className="max-w-[1200px] mx-auto">
-        <SectionHeader label="Projects" title="Case studies &" titleAccent="formulas" />
+        <SectionHeader label="Projects" title="Formulas That" titleAccent="Brought Results" />
 
         <RevealWrapper delay={100}>
           <Spotlight className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -115,7 +115,7 @@ function ProjectCard({ project }: { project: Project }) {
   const labels = [project.badge, project.industry].filter(Boolean);
 
   return (
-    <article data-spot className="spot group h-full overflow-hidden rounded-[4px] border border-[rgba(1,156,255,0.18)] bg-dark-2 transition-[transform,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-blue active:translate-y-0">
+    <article data-spot className="spot group h-full overflow-hidden border border-[rgba(1,156,255,0.18)] bg-dark-2 transition-[transform,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-blue active:translate-y-0">
       <div className="flex flex-col h-full">
         <div className="relative w-full aspect-[16/10] overflow-hidden">
           {project.image_url ? (

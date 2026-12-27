@@ -219,7 +219,6 @@
   .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 
   .client-logo {
-    border-radius: 3px;
     filter: grayscale(1);
     opacity: .75;
     transition: filter .25s ease-out, opacity .25s ease-out;
@@ -238,15 +237,26 @@
     background: var(--color-dark);
     opacity: var(--shade, 0);
   }
-  .stack-art {
-    background:
-      radial-gradient(circle at 50% 50%, rgba(1,156,255,.16), transparent 62%),
-      repeating-radial-gradient(circle at 50% 50%, transparent 0 43px, rgba(1,156,255,.12) 43px 44px);
+  .stack-art { container-type: size; background: radial-gradient(circle at 50% 50%, rgba(1,156,255,.16), transparent 62%); }
+  .stack-drift { --icon: clamp(38px, 26cqw, 104px); transform: translateY(var(--drift, 0)); }
+  /* Outer rings are larger than the panel, so everything is centred by hand */
+  .stack-drift > * { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+  .stack-ring {
+    max-width: none;
+    width: calc(var(--icon) * (1.75 + var(--r) * .85));
+    aspect-ratio: 1;
+    border: 1px solid var(--color-blue);
+    border-radius: 50%;
+    opacity: calc(.34 - var(--r) * .07);
   }
-  .stack-drift { transform: translateY(var(--drift, 0)); }
+  .stack-icon { width: var(--icon); height: var(--icon); font-size: var(--icon); color: var(--color-blue); transition: color .3s ease-out; }
+  /* Playing: the icon redraws itself in orange while rings ripple outward */
+  [data-playing] .stack-icon { color: var(--color-orange); animation: icon-pop .7s cubic-bezier(.2,.8,.2,1); }
+  [data-playing] .stack-icon :is(path, circle, line, rect, polyline, polygon, ellipse) { stroke-dasharray: 70; animation: icon-draw 1.1s ease-out both; }
+  [data-playing] .stack-ring { animation: ring-ripple 1.8s ease-out calc(var(--r) * .16s) infinite; }
 
   /* Technology orbit: rings turn, chips turn back so logos stay upright */
-  .orbit { container-type: inline-size; position: relative; width: 100%; max-width: 540px; aspect-ratio: 1; margin-inline: auto; }
+  .orbit { container-type: inline-size; position: relative; width: 100%; max-width: 580px; aspect-ratio: 1; margin-inline: auto; }
   .orbit-ring {
     position: absolute;
     left: calc(50% - var(--radius));
@@ -286,7 +296,7 @@
     background: radial-gradient(circle, rgba(1,156,255,.2), rgba(1,156,255,.05));
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(11px, 2.9cqw, 15px);
+    font-size: clamp(10px, 2.6cqw, 14px);
     line-height: 1.15;
     padding: 6px;
   }
@@ -469,6 +479,16 @@
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @keyframes orbit { to { transform: rotate(360deg); } }
+
+@keyframes icon-draw { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
+
+@keyframes icon-pop { 0% { transform: scale(.86); } 60% { transform: scale(1.08); } 100% { transform: none; } }
+
+@keyframes ring-ripple {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.12); opacity: .95; border-color: var(--color-orange); }
+  100% { transform: scale(1); }
+}
 
 @keyframes flask-drop {
   0% { opacity: 0; transform: none; }
