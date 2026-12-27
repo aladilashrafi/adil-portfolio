@@ -187,10 +187,6 @@
   }
   .nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); }
 
-  /* Cut-corner card: the outer layer draws the edge, the inner one the surface */
-  .cut-card, .cut-card-inner { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
-  .cut-card { padding: 1px; background: color-mix(in srgb, var(--color-blue) 22%, var(--color-dark)); transition: background-color .2s ease-out, transform .2s ease-out; }
-  .cut-card:hover, .cut-card:focus-within { background: var(--color-blue); }
   .card-link:focus-visible { outline: none; }
   .card-link:focus-visible::after { outline: 2px solid var(--color-blue); outline-offset: -4px; }
 
@@ -209,22 +205,101 @@
   .spot-orange::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-orange) 13%, transparent), transparent 70%); }
   @media (hover: hover) { [data-spot]:hover .spot::before, .spot[data-spot]:hover::before { opacity: 1; } }
 
-  /* Endless strips (clients, tech stack): pause on hover, fade at the edges */
-  .marquee {
-    overflow: hidden;
+  /* Endless rows: fade at the edges */
+  .marquee, .fade-x {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   }
+  .fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .marquee { overflow: hidden; }
   .marquee-track { display: flex; align-items: center; width: max-content; animation: marquee 45s linear infinite; }
   .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 
   .client-logo {
-    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+    border-radius: 3px;
     filter: grayscale(1);
     opacity: .75;
     transition: filter .25s ease-out, opacity .25s ease-out;
   }
   .group:hover .client-logo { filter: none; opacity: 1; }
+
+  /* Services: each card pins a little lower than the last, then shrinks when covered */
+  .stack-item { position: sticky; top: calc(88px + var(--i) * 10px); padding-bottom: 24px; }
+  .stack-card { transform: scale(var(--scale, 1)); transform-origin: top center; box-shadow: 0 -10px 30px -14px rgba(15,23,42,.18); }
+  .dark .stack-card { box-shadow: 0 -12px 40px -12px rgba(0,0,0,.35); }
+  .stack-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--color-dark);
+    opacity: var(--shade, 0);
+  }
+  .stack-art {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(1,156,255,.16), transparent 62%),
+      repeating-radial-gradient(circle at 50% 50%, transparent 0 43px, rgba(1,156,255,.12) 43px 44px);
+  }
+  .stack-drift { transform: translateY(var(--drift, 0)); }
+
+  /* Technology orbit: rings turn, chips turn back so logos stay upright */
+  .orbit { container-type: inline-size; position: relative; width: 100%; max-width: 540px; aspect-ratio: 1; margin-inline: auto; }
+  .orbit-ring {
+    position: absolute;
+    left: calc(50% - var(--radius));
+    top: calc(50% - var(--radius));
+    width: calc(var(--radius) * 2);
+    height: calc(var(--radius) * 2);
+    border: 1px solid rgba(1,156,255,.22);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: orbit var(--turn) linear infinite var(--way);
+  }
+  .orbit-slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(var(--angle) * -1)); }
+  .orbit-chip {
+    pointer-events: auto;
+    position: absolute;
+    width: 10.4cqw;
+    height: 10.4cqw;
+    margin: -5.2cqw 0 0 -5.2cqw;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(1,156,255,.35);
+    box-shadow: 0 4px 16px rgba(5,12,20,.25);
+    animation: orbit var(--turn) linear infinite var(--unway);
+  }
+  .orbit-chip img { width: 56%; height: 56%; object-fit: contain; transition: transform .2s ease-out; }
+  .orbit-chip[data-active] { box-shadow: 0 0 0 3px var(--color-blue), 0 0 28px 4px rgba(1,156,255,.55); z-index: 2; }
+  .orbit-chip[data-active] img { transform: scale(1.18); }
+  .orbit-core {
+    position: absolute;
+    inset: 39%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(1,156,255,.2), rgba(1,156,255,.05));
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(11px, 2.9cqw, 15px);
+    line-height: 1.15;
+    padding: 6px;
+  }
+  .orbit:hover .orbit-ring, .orbit:hover .orbit-chip,
+  [data-paused] .orbit-ring, [data-paused] .orbit-chip { animation-play-state: paused; }
+
+  /* Flask: circles ride out along their lines once the flask is on screen */
+  .flask-line { transform-origin: var(--origin); transform: scaleX(0); }
+  .flask-node { transform: translateX(var(--from)); opacity: 0; }
+  .flask-drop { opacity: 0; }
+  .reveal.visible .flask-line { transform: none; transition: transform .8s cubic-bezier(.2,.7,.2,1) var(--delay); }
+  .reveal.visible .flask-node { transform: none; opacity: 1; transition: transform .8s cubic-bezier(.2,.7,.2,1) var(--delay), opacity .25s ease-out var(--delay); }
+  .reveal.visible .flask-drop { animation: flask-drop 3.6s ease-in calc(var(--delay) + 1.4s) infinite; }
 
   /* Placeholder gradient for missing featured images. A fixed alpha wash
      reads as a moody accent on the dark background but nearly disappears
@@ -393,6 +468,15 @@
 ══════════════════════════════════════════ */
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+@keyframes flask-drop {
+  0% { opacity: 0; transform: none; }
+  10% { opacity: 1; }
+  40% { opacity: 1; }
+  50%, 100% { opacity: 0; transform: translateX(var(--from)); }
+}
+
 @keyframes pulseDot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50%      { opacity: .4; transform: scale(.65); }
@@ -426,6 +510,7 @@
     transition-duration: .01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .stack-item { position: static; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 16px; }
   .marquee-track [data-duplicate] { display: none; }

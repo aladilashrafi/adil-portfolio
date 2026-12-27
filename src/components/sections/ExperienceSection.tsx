@@ -1,6 +1,7 @@
 import type { ExperienceItem, Skill } from '@/lib/api';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { RevealWrapper } from '@/components/ui/RevealWrapper';
+import { Timeline } from '@/components/ui/Timeline';
 import { SkillBar } from '@/components/ui/SkillBar';
 import DynamicIcon from '@/components/ui/DynamicIcon';
 
@@ -90,41 +91,7 @@ export function ExperienceSection({ experience, skills }: { experience: Experien
           </div>
 
           {/* Right Column: Work Experience Timeline */}
-          <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-0 top-0 bottom-0 w-px bg-[rgba(1,156,255,0.13)] hidden sm:block" />
-
-            <div className="space-y-12 pl-4 sm:pl-10">
-              {work.map((job, i) => (
-                <RevealWrapper key={job.id} delay={100 + i * 100}>
-                  <div className="relative group">
-                    {/* Timeline Dot */}
-                    <div className={`absolute -left-[45px] top-1.5 w-[10px] h-[10px] rounded-full border border-current hidden sm:block ${i === 0 ? 'bg-orange text-orange shadow-[0_0_12px_rgba(254,84,1,0.5)]' : 'bg-blue text-blue shadow-[0_0_8px_rgba(1,156,255,0.4)]'}`} />
-                    
-                    <div className="font-mono text-[0.69rem] tracking-[0.14em] uppercase text-muted mb-3">
-                      {job.period}
-                    </div>
-                    <h3 className="font-display font-bold text-[1.2rem] text-text leading-tight mb-1.5">
-                      {job.role}
-                    </h3>
-                    <div className="text-[0.88rem] text-blue font-medium mb-4">
-                      {job.company_url ? (
-                        <a href={job.company_url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                          {job.company}
-                        </a>
-                      ) : (
-                        job.company
-                      )}
-                    </div>
-                    <div 
-                      className="text-[0.84rem] text-muted leading-[1.7] [&_strong]:text-text [&_strong]:font-medium [&_a]:text-blue [&_a]:hover:underline"
-                      dangerouslySetInnerHTML={{ __html: job.description }}
-                    />
-                  </div>
-                </RevealWrapper>
-              ))}
-            </div>
-          </div>
+          <Timeline jobs={work} />
 
         </div>
       </div>

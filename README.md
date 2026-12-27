@@ -135,15 +135,16 @@ Sections rendered (in order):
 1. **Nav** — Sticky top navigation
 2. **Hero** — Name, tagline, stats (4+ years, 30+ brands, 3 products), CTA buttons, "Worked with" client strip
 3. **About** — Bio and background
-4. **Services** — Services offered, sourced from CMS
-5. **Experience** — Work/education timeline + skill progress bars
-6. **Projects** — Up to 6 featured client projects, with a link to `/projects`
-7. **Associated Ventures** — Markimist, Bangla Track, Omega Mart and Goynar Sur (see `src/lib/ventures.ts`)
-8. **Industries** — Industries served
-9. **Blog** — Latest four posts, with a link to `/blog`
-10. **Testimonials** — Client quotes carousel/grid
-11. **Contact** — Contact form + direct email/social links
-12. **Footer**
+4. **Services** — Services offered, sourced from CMS, as cards that stack while scrolling
+5. **Experience** — Work timeline with a marker that follows the scroll, education, skill bars
+6. **Tech Stack** — Logos on an orbit plus a named list (logo files in `public/tech`, mapped in `src/lib/tech-logos.ts`)
+7. **Projects** — All client projects in two rows that drift in opposite directions, with a link to `/projects`
+8. **Associated Ventures** — Markimist, Bangla Track, Omega Mart and Goynar Sur (see `src/lib/ventures.ts`)
+9. **Industries** — Industries served, with icons (mapped in `IndustriesSection.tsx`)
+10. **Blog** — Latest four posts, one open at a time, with a link to `/blog`
+11. **Testimonials** — Client quotes carousel/grid
+12. **Contact** — Contact form + direct email/social links
+13. **Footer**
 
 ### `/projects` — Project Listing
 

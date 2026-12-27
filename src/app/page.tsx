@@ -6,7 +6,7 @@ import { AboutSection } from '@/components/sections/AboutSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { TechStackSection } from '@/components/sections/TechStackSection';
-import { ProjectsSection } from '@/components/sections/ProjectsSection';
+import { ProjectsCarousel } from '@/components/sections/ProjectsSection';
 import { VenturesSection } from '@/components/sections/VenturesSection';
 import { IndustriesSection } from '@/components/sections/IndustriesSection';
 import { BlogSection } from '@/components/sections/BlogSection';
@@ -15,7 +15,6 @@ import { ContactSection } from '@/components/sections/ContactSection';
 import { Footer } from '@/components/layout/Footer';
 import { getClientProjects, getVentures } from '@/lib/ventures';
 
-const HOMEPAGE_PROJECT_LIMIT = 6;
 const HOMEPAGE_POST_LIMIT = 4;
 
 // ISR: revalidate every hour
@@ -29,7 +28,6 @@ export default async function HomePage() {
   } = data;
 
   const clientProjects = getClientProjects(projects);
-  const featuredProjects = clientProjects.filter((p) => p.featured).slice(0, HOMEPAGE_PROJECT_LIMIT);
 
   return (
     <main>
@@ -39,10 +37,7 @@ export default async function HomePage() {
       <ServicesSection services={services} />
       <ExperienceSection experience={experience} skills={skills} />
       <TechStackSection section={techStackSection} />
-      <ProjectsSection
-        projects={featuredProjects}
-        showAllLink={clientProjects.length > featuredProjects.length}
-      />
+      <ProjectsCarousel projects={clientProjects} />
       <VenturesSection ventures={getVentures(projects)} />
       <IndustriesSection section={industriesSection} />
       <BlogSection posts={posts.slice(0, HOMEPAGE_POST_LIMIT)} />
