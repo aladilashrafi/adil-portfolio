@@ -2,6 +2,8 @@ import { getPortfolioData } from '@/lib/api';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
+import { VenturesSection } from '@/components/sections/VenturesSection';
+import { getClientProjects, getVentures } from '@/lib/ventures';
 import { RevealWrapper } from '@/components/ui/RevealWrapper';
 import type { Metadata } from 'next';
 
@@ -47,8 +49,10 @@ export default async function ProjectsPage() {
 
       {/* Projects Grid */}
       <div className="-mt-16">
-        <ProjectsSection projects={projects} />
+        <ProjectsSection projects={getClientProjects(projects)} />
       </div>
+
+      <VenturesSection ventures={getVentures(projects)} />
 
       <Footer social={profile.social} name={profile.name} />
     </main>

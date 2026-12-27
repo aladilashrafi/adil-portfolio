@@ -2,6 +2,7 @@ import { getProjectBySlug, getProjects, getPortfolioData } from '@/lib/api';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import { RevealWrapper } from '@/components/ui/RevealWrapper';
+import { isVenture, ventureRole } from '@/lib/ventures';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -44,10 +45,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
-  const { profile, resumeUrl } = await getPortfolioData();
+  const { profile } = await getPortfolioData();
   const project = await getProjectBySlug(slug);
 
   if (!project) notFound();
+
+  const venture = isVenture(project);
+  const facts = [
+    { label: 'My role', value: ventureRole(project) },
+    { label: 'Client', value: venture ? '' : project.client },
+    { label: 'Industry', value: project.industry },
+    { label: 'Timeline', value: project.timeline },
+  ].filter((fact) => fact.value);
 
   return (
     <main className="bg-dark min-h-screen">
@@ -63,11 +72,13 @@ export default async function ProjectDetailPage({ params }: Props) {
         />
         
         <div className="max-w-[1000px] mx-auto relative z-10">
-          <RevealWrapper>
-            <span className="font-mono text-[0.62rem] tracking-[0.16em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8" style={{ borderRadius: '2px' }}>
-              {project.badge}
-            </span>
-          </RevealWrapper>
+          {project.badge && (
+            <RevealWrapper>
+              <span className="font-mono text-[0.62rem] tracking-[0.16em] uppercase text-orange bg-[rgba(254,84,1,0.08)] border border-[rgba(254,84,1,0.22)] px-4 py-1.5 inline-block mb-8" style={{ borderRadius: '2px' }}>
+                {project.badge}
+              </span>
+            </RevealWrapper>
+          )}
 
           <RevealWrapper delay={80}>
             <h1 className="font-display font-extrabold leading-[1.05] tracking-tight text-text mb-6"
@@ -77,22 +88,18 @@ export default async function ProjectDetailPage({ params }: Props) {
           </RevealWrapper>
 
 
-          <RevealWrapper delay={220}>
-            <div className="flex flex-wrap gap-12 pt-10 border-t border-[rgba(1,156,255,0.1)]">
-              <div>
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-muted mb-2">Role</p>
-                <p className="font-display font-bold text-text text-[0.95rem]">{project.role || 'Lead Strategist'}</p>
+          {facts.length > 0 && (
+            <RevealWrapper delay={220}>
+              <div className="flex flex-wrap gap-12 pt-10 border-t border-[rgba(1,156,255,0.1)]">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-muted mb-2">{fact.label}</p>
+                    <p className="font-display font-bold text-text text-[0.95rem]">{fact.value}</p>
+                  </div>
+                ))}
               </div>
-              <div>
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-muted mb-2">Timeline</p>
-                <p className="font-display font-bold text-text text-[0.95rem]">{project.timeline || '2023 - Present'}</p>
-              </div>
-              <div>
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-muted mb-2">Status</p>
-                <p className={`font-display font-bold text-[0.95rem] capitalize ${project.status === 'live' ? 'text-green' : 'text-blue'}`}>{project.status}</p>
-              </div>
-            </div>
-          </RevealWrapper>
+            </RevealWrapper>
+          )}
         </div>
       </section>
 
@@ -124,7 +131,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           
           <div className="order-2 lg:order-1">
             <RevealWrapper>
-              <h2 className="font-display font-bold text-[2rem] text-text mb-6">About the Project</h2>
+              <h2 className="font-display font-bold text-[2rem] text-text mb-6">{venture ? 'About the Venture' : 'About the Project'}</h2>
               <div
                 className="prose max-w-none"
                 dangerouslySetInnerHTML={{ __html: project.content || '<p>Detailed case study content is being updated. Check back soon for the full breakdown of strategy, execution, and results.</p>' }}
@@ -133,14 +140,16 @@ export default async function ProjectDetailPage({ params }: Props) {
             
             <RevealWrapper delay={100}>
               <div className="mt-16 flex flex-wrap gap-4">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
-                >
-                  {project.status === 'development' ? 'Follow Progress →' : 'Visit Live Project →'}
-                </a>
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
+                  >
+                    {venture ? 'Visit website →' : 'Visit Live Project →'}
+                  </a>
+                )}
                 <a
                   href="/projects"
                   className="btn-clip-reverse inline-flex items-center gap-2 bg-[rgba(1,156,255,0.08)] text-muted font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-blue hover:text-white"
@@ -160,18 +169,16 @@ export default async function ProjectDetailPage({ params }: Props) {
                   Project Info
                 </h3>
                 <div className="space-y-4">
-                  <div>
-                    <p className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Industry</p>
-                    <p className="text-[0.9rem] text-text">{project.industry || 'General'}</p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Category</p>
-                    <p className="text-[0.9rem] text-text">{project.badge || 'Professional Work'}</p>
-                  </div>
-                  {project.role && (
+                  {project.industries && project.industries.length > 0 && (
                     <div>
-                      <p className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Client</p>
-                      <p className="text-[0.9rem] text-text">{project.role}</p>
+                      <p className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Industry</p>
+                      <p className="text-[0.9rem] text-text">{project.industries.map((i) => i.name).join(', ')}</p>
+                    </div>
+                  )}
+                  {project.badge && (
+                    <div>
+                      <p className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-muted/60 mb-1">Category</p>
+                      <p className="text-[0.9rem] text-text">{project.badge}</p>
                     </div>
                   )}
                 </div>
@@ -196,35 +203,24 @@ export default async function ProjectDetailPage({ params }: Props) {
               </RevealWrapper>
             )}
             
-            <RevealWrapper delay={200}>
-              <div className="bg-dark-2 border border-[rgba(1,156,255,0.08)] p-8">
-                <h3 className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-orange mb-6 flex items-center gap-3">
-                  <span className="w-4 h-px bg-orange" />
-                  Key Results
-                </h3>
-                <ul className="flex flex-col gap-4 list-none p-0 m-0">
-                  {project.key_results && project.key_results.length > 0 ? (
-                    project.key_results.map((result, idx) => (
+            {project.key_results && project.key_results.length > 0 && (
+              <RevealWrapper delay={200}>
+                <div className="bg-dark-2 border border-[rgba(1,156,255,0.08)] p-8">
+                  <h3 className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-orange mb-6 flex items-center gap-3">
+                    <span className="w-4 h-px bg-orange" />
+                    Key Results
+                  </h3>
+                  <ul className="flex flex-col gap-4 list-none p-0 m-0">
+                    {project.key_results.map((result, idx) => (
                       <li key={idx} className="flex items-start gap-3">
                         <span className="text-blue mt-1">✓</span>
                         <span className="text-muted text-[0.9rem] leading-[1.6]">{result}</span>
                       </li>
-                    ))
-                  ) : (
-                    <>
-                      <li className="flex items-start gap-3">
-                        <span className="text-blue mt-1">✓</span>
-                        <span className="text-muted text-[0.9rem] leading-[1.6]">Performance metrics updating soon</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-blue mt-1">✓</span>
-                        <span className="text-muted text-[0.9rem] leading-[1.6]">Growth statistics pending</span>
-                      </li>
-                    </>
-                  )}
-                </ul>
-              </div>
-            </RevealWrapper>
+                    ))}
+                  </ul>
+                </div>
+              </RevealWrapper>
+            )}
           </div>
 
         </div>

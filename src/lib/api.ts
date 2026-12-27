@@ -3,6 +3,8 @@
  * All data-fetching functions for the Adil Portfolio Next.js frontend.
  */
 
+import { VENTURES_CATEGORY_SLUG } from '@/lib/ventures';
+
 const WP_API = process.env.NEXT_PUBLIC_WP_API ?? 'https://api.adilashrafi.com/wp-json/hpcms/v1';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -14,7 +16,6 @@ export interface Project {
   badge: string;
   description: string;
   url: string;
-  status: 'live' | 'development';
   featured: boolean;
   tech_tags: string[];
   excerpt?: string;
@@ -23,7 +24,7 @@ export interface Project {
   image_height?: number;
   image_alt?: string;
   order: number;
-  role?: string;
+  client?: string;
   timeline?: string;
   content?: string;
   categories?: any[];
@@ -173,11 +174,10 @@ function mapProject(data: any): Project {
     id: data.id,
     slug: data.slug,
     name: data.title,
-    badge: data.categories?.[0]?.name || '',
+    badge: data.categories?.find((c: any) => c?.slug !== VENTURES_CATEGORY_SLUG)?.name || '',
     industry: data.industries?.[0]?.name || '',
     description: data.excerpt || '',
     url: data.links?.live || '',
-    status: data.featured ? 'live' : 'development',
     featured: !!data.featured,
     tech_tags: data.techStack || [],
     excerpt: data.excerpt,
@@ -186,7 +186,7 @@ function mapProject(data: any): Project {
     image_height: data.featuredImage?.height,
     image_alt: data.featuredImage?.alt || data.title,
     order: data.order,
-    role: data.client, // Using client name as role if applicable, or leaving blank
+    client: data.client || '',
     timeline: data.completionDate,
     content: data.content,
     categories: data.categories,
@@ -261,16 +261,26 @@ export async function getServices(): Promise<Service[]> {
   }
 }
 
+/** Parses CMS dates such as "Sep 2026", "March 2024" or "2022". */
+function startTime(value?: string): number {
+  const time = Date.parse(/^\d{4}$/.test(value ?? '') ? `Jan 1 ${value}` : `1 ${value}`);
+  return Number.isNaN(time) ? 0 : time;
+}
+
 export async function getExperience(): Promise<ExperienceItem[]> {
   const [work, edu] = await Promise.all([
     apiFetch<any[]>('/experience').catch(() => []),
     apiFetch<any[]>('/education').catch(() => []),
   ]);
   
+  // Work history is always newest first, whatever the CMS order is.
+  const byNewest = (a: any, b: any) =>
+    Number(!!b.isCurrent) - Number(!!a.isCurrent) || startTime(b.startDate) - startTime(a.startDate);
+
   return [
-    ...work.map(i => mapExperience(i, 'work')),
-    ...edu.map(i => mapExperience(i, 'education')),
-  ].sort((a, b) => a.order - b.order);
+    ...[...work].sort(byNewest).map(i => mapExperience(i, 'work')),
+    ...edu.map(i => mapExperience(i, 'education')).sort((a, b) => a.order - b.order),
+  ];
 }
 
 export async function getSkills(): Promise<Skill[]> {
@@ -357,7 +367,7 @@ export async function getPortfolioData(): Promise<PortfolioData> {
         hero_bio: homepage.hero?.description || '',
         bio: homepage.about?.description || '',
         email: general.email || 'hello@adilashrafi.com',
-        phone: general.phone || '+880 1853 837221',
+        phone: general.phone || '+880 1319 306992',
         location: general.locations?.[0]?.value || 'Mohammadpur, Dhaka',
         social: mainData.social || {},
     };

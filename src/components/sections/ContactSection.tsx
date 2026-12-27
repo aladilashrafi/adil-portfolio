@@ -17,7 +17,7 @@ interface FormState {
 
 export function ContactSection({ profile }: { profile: any }) {
   const email = profile?.email || 'hello@adilashrafi.com';
-  const phone = profile?.phone || '+880 1853 837221'; // Phone might need adding to profile fetch
+  const phone = profile?.phone || '+880 1319 306992';
   const location = profile?.location || 'Mohammadpur, Dhaka';
   const linkedin = profile?.social?.linkedin || 'https://www.linkedin.com/in/al-adil-ashrafi/';
 
