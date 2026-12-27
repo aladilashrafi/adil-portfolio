@@ -238,7 +238,8 @@ function mapTestimonial(data: any): Testimonial {
 // ─── Collection Fetchers ──────────────────────────────────────────────────────
 
 export async function getProjects(featured?: boolean): Promise<Project[]> {
-  const data = await apiFetch<any[]>(`/projects${featured ? '?featured=1' : ''}`);
+  // The CMS returns 10 projects per page by default; 100 is its maximum.
+  const data = await apiFetch<any[]>(`/projects?per_page=100${featured ? '&featured=1' : ''}`);
   return data.map(mapProject);
 }
 
