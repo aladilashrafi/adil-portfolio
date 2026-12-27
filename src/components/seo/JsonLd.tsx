@@ -30,11 +30,7 @@ function buildPersonSchema(profile: any, siteUrl: string) {
     worksFor: [
       { '@id': `${siteUrl}/#org-banglatrack` },
       { '@id': `${siteUrl}/#org-markimist` },
-      {
-        '@type': 'OrganizationRole',
-        roleName: 'Media Buyer and SEO Strategist',
-        worksFor: { '@id': `${siteUrl}/#org-qiicreative` },
-      },
+      { '@id': `${siteUrl}/#org-omegamart` },
     ],
   });
 }
@@ -67,11 +63,10 @@ function buildOrganizationSchemas(siteUrl: string) {
     }),
     omitEmpty({
       '@type': 'Organization',
-      '@id': `${siteUrl}/#org-qiicreative`,
-      name: 'Qii Creative',
-      url: 'https://qiicreative.com.au/',
-      logo: 'https://qiicreative.com.au/wp-content/uploads/2026/07/qlogo-CM6eXlaJ-1024x219.png',
-      employee: { '@id': `${siteUrl}/#person` },
+      '@id': `${siteUrl}/#org-omegamart`,
+      name: 'Omega Mart',
+      url: 'https://omegamartbd.com/',
+      founder: { '@id': `${siteUrl}/#person` },
     }),
   ];
 }

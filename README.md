@@ -1,6 +1,6 @@
 # Al Adil Ashrafi — Portfolio
 
-> **The Marketing Alchemist** — A modern, performance-first personal portfolio for Al Adil Ashrafi, digital marketing specialist, co-founder of [Markimist](https://markimist.com), and creator of [Bangla Track](https://banglatrack.com).
+> **The Marketing Alchemist** — A modern, performance-first personal portfolio for Al Adil Ashrafi, digital marketing specialist, founder of [Markimist](https://markimist.com), and creator of [Bangla Track](https://banglatrack.com).
 
 Live site: **[adilashrafi.com](https://adilashrafi.com)**
 
@@ -136,11 +136,12 @@ Sections rendered (in order):
 3. **About** — Bio and background
 4. **Services** — Services offered, sourced from CMS
 5. **Experience** — Work/education timeline + skill progress bars
-6. **Projects** — Featured project cards with tech tags
-7. **Clients** — Client logo strip
-8. **Testimonials** — Client quotes carousel/grid
-9. **Contact** — Contact form + direct email/social links
-10. **Footer**
+6. **Projects** — Up to 6 featured client projects, with a link to `/projects`
+7. **Associated Ventures** — Markimist, Bangla Track, Omega Mart and Goynar Sur (see `src/lib/ventures.ts`)
+8. **Clients** — Client logo strip
+9. **Testimonials** — Client quotes carousel/grid
+10. **Contact** — Contact form + direct email/social links
+11. **Footer**
 
 ### `/projects` — Project Listing
 
@@ -150,11 +151,11 @@ Displays all projects fetched from the CMS. Each card links to its detail page.
 
 Dynamically generated at build time via `generateStaticParams()` (SSG), then revalidated hourly (ISR). Displays:
 - Badge, name, description
-- Role, timeline, and status metadata
+- Client, industry and timeline (or Adil's role, for ventures), each shown only when set in the CMS
 - Full HTML content via `dangerouslySetInnerHTML` (from WordPress WYSIWYG) with premium prose styling (blockquotes, responsive tables)
 - Tech stack tags
 - Key results sidebar (dynamically populated from backend array)
-- Link to live project or "Follow Progress" for in-development projects
+- Link to the live project, only when a project URL is set
 
 ### `/resume` — CV Page
 
@@ -204,7 +205,7 @@ All data fetching is centralised in `src/lib/api.ts`. The base URL defaults to `
 
 | Interface | Description |
 |---|---|
-| `Project` | id, slug, name, badge, description, url, status, featured, tech_tags, image_url, role, timeline, content, key_results (array) |
+| `Project` | id, slug, name, badge, description, url, featured, tech_tags, image_url, client, timeline, content, key_results (array) |
 | `Service` | id, num, icon, name, description, order |
 | `ExperienceItem` | id, period, role, company, description, type (`work` \| `education`), order |
 | `Skill` | id, name, percentage, category, order |

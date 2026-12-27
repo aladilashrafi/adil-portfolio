@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/#services',   label: 'Services'   },
   { href: '/#experience', label: 'Experience' },
   { href: '/#projects',   label: 'Projects'   },
+  { href: '/#ventures',   label: 'Ventures'   },
   { href: '/blog',        label: 'Blog'        },
   { href: '/#contact',    label: 'Contact'     },
 ];
@@ -31,16 +32,16 @@ export function Nav({ social }: { social: any }) {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[70] h-20 transition-all duration-300 flex items-center justify-between px-6 lg:px-16 ${
+        className={`fixed top-0 left-0 right-0 z-[70] h-20 transition-all duration-300 flex items-center justify-between px-6 xl:px-16 ${
           scrolled ? 'bg-[rgba(var(--color-bg-2),0.85)] dark:bg-[rgba(11,22,34,0.85)] bg-bg-2/85 backdrop-blur-md border-b border-[rgba(1,156,255,0.08)]' : 'bg-transparent'
         }`}
       >
-        <Link href="/" className="font-display font-extrabold text-[1.15rem] text-text tracking-tight group">
+        <Link href="/" className="font-display font-extrabold text-[1.15rem] text-text tracking-tight whitespace-nowrap group">
           Al Adil <span className="text-blue group-hover:text-text transition-colors duration-300">Ashrafi</span>
         </Link>
 
         {/* Desktop Links */}
-        <ul className="hidden md:flex items-center gap-10">
+        <ul className="hidden lg:flex items-center gap-4 xl:gap-9">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
@@ -55,7 +56,7 @@ export function Nav({ social }: { social: any }) {
 
         {/* Desktop Socials & CTA */}
         {mounted && (
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-6">
             <div className="flex items-center gap-4 border-r border-[rgba(1,156,255,0.15)] pr-6 mr-1">
               <ThemeToggle />
               <a 
@@ -80,7 +81,7 @@ export function Nav({ social }: { social: any }) {
             
             <Link
               href="/#contact"
-              className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.65rem] tracking-[0.1em] uppercase px-7 py-3 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-0.5"
+              className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.65rem] tracking-[0.1em] uppercase whitespace-nowrap px-5 xl:px-7 py-3 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-0.5"
               style={{ borderRadius: '2px' }}
             >
               Let's Work →
@@ -89,10 +90,10 @@ export function Nav({ social }: { social: any }) {
         )}
 
         {!mounted && (
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link
               href="/#contact"
-              className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.65rem] tracking-[0.1em] uppercase px-7 py-3 transition-all duration-200 hover:bg-[#0088e0]"
+              className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.65rem] tracking-[0.1em] uppercase whitespace-nowrap px-5 xl:px-7 py-3 transition-all duration-200 hover:bg-[#0088e0]"
               style={{ borderRadius: '2px' }}
             >
               Let's Work →
@@ -101,7 +102,7 @@ export function Nav({ social }: { social: any }) {
         )}
 
         {/* Mobile Toggle */}
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-4 lg:hidden">
           <ThemeToggle />
           <button
             onClick={() => setMenuOpen(!menuOpen)}
@@ -116,7 +117,7 @@ export function Nav({ social }: { social: any }) {
 
       {/* Mobile Menu */}
       <div
-        className={`fixed inset-0 z-[60] bg-bg-2 flex flex-col items-center pt-32 pb-20 justify-start gap-8 transition-transform duration-500 overflow-y-auto md:hidden ${
+        className={`fixed inset-0 z-[60] bg-bg-2 flex flex-col items-center pt-32 pb-20 justify-start gap-8 transition-transform duration-500 overflow-y-auto lg:hidden ${
           menuOpen ? 'translate-y-0' : '-translate-y-full'
         }`}
       >

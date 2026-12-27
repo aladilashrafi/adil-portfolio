@@ -4,7 +4,9 @@ import { RevealWrapper } from '@/components/ui/RevealWrapper';
 import Link from 'next/link';
 import Image from 'next/image';
 
-export function ProjectsSection({ projects }: { projects: Project[] }) {
+export function ProjectsSection({ projects, showAllLink = false }: { projects: Project[]; showAllLink?: boolean }) {
+  if (projects.length === 0) return null;
+
   return (
     <section id="projects" className="px-6 lg:px-16 py-24 bg-dark">
       <div className="max-w-[1200px] mx-auto">
@@ -23,6 +25,19 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
             ))}
           </div>
         </RevealWrapper>
+
+        {showAllLink && (
+          <RevealWrapper delay={150}>
+            <div className="mt-12 text-center">
+              <Link
+                href="/projects"
+                className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
+              >
+                View all projects →
+              </Link>
+            </div>
+          </RevealWrapper>
+        )}
       </div>
     </section>
   );
@@ -80,10 +95,12 @@ function ProjectCard({ project }: { project: Project }) {
           <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-orange">
             {project.badge}
           </p>
-          <span className="w-1 h-1 rounded-full bg-[rgba(1,156,255,0.3)]" />
-          <p className={`font-mono text-[0.58rem] tracking-[0.16em] uppercase ${project.status === 'live' ? 'text-blue' : 'text-muted'}`}>
-            {project.industry || project.status}
-          </p>
+          {project.industry && (
+            <>
+              {project.badge && <span className="w-1 h-1 rounded-full bg-[rgba(1,156,255,0.3)]" />}
+              <p className="font-mono text-[0.58rem] tracking-[0.16em] uppercase text-blue">{project.industry}</p>
+            </>
+          )}
         </div>
 
         <h3 className="font-display font-bold text-[1.25rem] text-text leading-tight mb-3">
