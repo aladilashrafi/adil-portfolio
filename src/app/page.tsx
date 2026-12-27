@@ -23,7 +23,7 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const [data, posts] = await Promise.all([getPortfolioData(), getPosts()]);
   const {
-    projects, services, experience, skills, testimonials, clients, resumeUrl, profile,
+    projects, services, experience, skills, testimonials, clients, profile,
     highlightedCards, techStackSection, industriesSection, testimonialsSection,
   } = data;
 
@@ -32,7 +32,7 @@ export default async function HomePage() {
   return (
     <main>
       <Nav social={profile.social} />
-      <HeroSection resumeUrl={resumeUrl} profile={profile} highlightedCards={highlightedCards} clients={clients} />
+      <HeroSection profile={profile} highlightedCards={highlightedCards} clients={clients} />
       <AboutSection profile={profile} />
       <ServicesSection services={services} />
       <ExperienceSection experience={experience} skills={skills} />

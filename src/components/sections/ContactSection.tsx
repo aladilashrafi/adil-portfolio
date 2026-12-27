@@ -111,17 +111,15 @@ export function ContactSection({ profile }: { profile: any }) {
           <div className="flex gap-3 justify-center mt-8 flex-wrap">
             <a
               href={`mailto:${email}`}
-              className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
+              className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.02em] sm:tracking-[0.1em] whitespace-nowrap uppercase px-5 sm:px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
             >
               Email Directly
             </a>
             <a
-              href="https://markimist.com"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-clip-reverse inline-flex items-center gap-2 bg-[rgba(254,84,1,0.12)] text-orange font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-orange hover:text-white"
+              href="/api/resume"
+              className="btn-clip-reverse inline-flex items-center gap-2 bg-[rgba(254,84,1,0.12)] text-orange font-mono text-[0.72rem] tracking-[0.02em] sm:tracking-[0.1em] whitespace-nowrap uppercase px-5 sm:px-8 py-3.5 transition-all duration-200 hover:bg-orange hover:text-white"
             >
-              Markimist <span className="arrow" aria-hidden="true">→</span>
+              Download Resume
             </a>
           </div>
         </RevealWrapper>

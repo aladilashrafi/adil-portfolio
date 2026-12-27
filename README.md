@@ -133,7 +133,7 @@ The main landing page. Fetches all portfolio data via `getPortfolioData()` (`src
 
 Sections rendered (in order):
 1. **Nav** — Sticky top navigation
-2. **Hero** — Name, tagline, stats (4+ years, 30+ brands, 3 products), CTA buttons, "Worked with" client strip
+2. **Hero** — Name, tagline, stats (4+ years, 30+ brands, 3 products), CTA buttons (resume downloads through `/api/resume`), "Worked with" client strip
 3. **About** — Bio and background
 4. **Services** — Services offered, sourced from CMS, as cards that stack while scrolling
 5. **Experience** — Work timeline with a marker that follows the scroll, education, skill bars

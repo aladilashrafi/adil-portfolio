@@ -13,12 +13,10 @@ const FALLBACK_STATS = [
 ];
 
 export function HeroSection({
-  resumeUrl,
   profile,
   highlightedCards,
   clients,
 }: {
-  resumeUrl: string | null;
   profile: any;
   highlightedCards?: HighlightedCards;
   clients: Client[];
@@ -105,20 +103,18 @@ export function HeroSection({
             </RevealWrapper>
 
             <RevealWrapper delay={500}>
-              <div className="flex gap-4 justify-center md:justify-start flex-wrap mb-10">
+              <div className="flex gap-3 sm:gap-4 justify-center md:justify-start flex-wrap mb-10">
                 <a
                   href="#contact"
-                  className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
+                  className="btn-clip inline-flex items-center gap-2 bg-blue text-white font-mono text-[0.72rem] tracking-[0.02em] sm:tracking-[0.1em] whitespace-nowrap uppercase px-5 sm:px-8 py-3.5 transition-all duration-200 hover:bg-[#0088e0] hover:-translate-y-px"
                 >
                   Let's Work <span className="arrow" aria-hidden="true">→</span>
                 </a>
                 <a
-                  href={resumeUrl || '#'}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-clip-reverse inline-flex items-center gap-2 bg-[rgba(254,84,1,0.12)] text-orange font-mono text-[0.72rem] tracking-[0.1em] uppercase px-8 py-3.5 transition-all duration-200 hover:bg-orange hover:text-white"
+                  href="/api/resume"
+                  className="btn-clip-reverse inline-flex items-center gap-2 bg-[rgba(254,84,1,0.12)] text-orange font-mono text-[0.72rem] tracking-[0.02em] sm:tracking-[0.1em] whitespace-nowrap uppercase px-5 sm:px-8 py-3.5 transition-all duration-200 hover:bg-orange hover:text-white"
                 >
-                  View Resume
+                  Download Resume
                 </a>
               </div>
             </RevealWrapper>
