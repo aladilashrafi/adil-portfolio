@@ -21,7 +21,10 @@ export function RevealWrapper({ children, delay = 0, className = '' }: Props) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.1 }
+      // A ratio threshold (e.g. 0.1) can never be met by elements taller than
+      // ~10x the viewport, such as a long blog post on a phone, leaving them
+      // invisible forever. Trigger on any overlap, slightly inside the bottom edge.
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
